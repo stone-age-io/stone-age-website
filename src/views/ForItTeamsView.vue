@@ -163,8 +163,8 @@ $ nats sub 'acc.*.*.*.evt.tap'
 [#1] acc.hq.door.lobby-main.evt.tap {"user":"Alice Example","allow":true,"reason":"allow_grant"}
 
 # act on it: a rule turns a held-open door into a Helpdesk ticket
-$ nats sub 'helpdesk.tickets.create'
-[#1] helpdesk.tickets.create {"title":"Door held open: lobby-main","priority":"high","thing_code":"lobby-main","dedupe_key":"lobby-main-held"}
+$ nats sub 'helpdesk.cmd.tickets.create'
+[#1] helpdesk.cmd.tickets.create {"title":"Door held open: lobby-main","priority":"high","thing_code":"lobby-main","dedupe_key":"lobby-main-held"}
 
 # query it: current state of one door, straight from KV
 $ stone kv get ACC_STATUS portal.lobby-main
@@ -378,7 +378,7 @@ import BuiltOnTeaser from '../components/home/BuiltOnTeaser.vue';
  * metrics listener, acc.{location}.{type}.{thing}.evt.tap is what access controllers
  * publish per tap, and ACC_STATUS holds one portal.{code} key per door (both from
  * access-control docs/protocol.md; the sample values match its demo rules).
- * helpdesk.tickets.create and its payload fields are Helpdesk's ingest subject (its
+ * helpdesk.cmd.tickets.create and its payload fields are Helpdesk's ingest subject (its
  * docs/protocol.md). `stone kv get <bucket> <key>` is the CLI's documented KV read.
  * Keep them runnable, and keep the ticket example on Helpdesk rather than a
  * third-party desk: it is our own reference application and its ingest ships.
