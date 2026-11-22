@@ -12,7 +12,7 @@ const project = {
   kind: 'Reference application',
   name: 'Kiosk',
   tagline: 'Self-service checkout for tool cribs and storerooms. Scan a badge, scan items, walk away.',
-  github: 'https://github.com/skeeeon/kiosk',
+  github: 'https://github.com/stone-age-io/kiosk',
   description: [
     'A self-service checkout kiosk for tool cribs and consumable storerooms. One ~40 MB Go binary embeds PocketBase, SQLite, and a touch-friendly Vue UI, so deployment is copying a file to the edge box. Workers identify by badge scan; no logins at the kiosk.',
     'The same binary has three personalities: a standalone kiosk, a central controller that aggregates a fleet of kiosks into one ledger, and a virtual timeclock where workers clock in and out from their phones.',
