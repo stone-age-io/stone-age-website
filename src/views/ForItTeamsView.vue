@@ -159,8 +159,8 @@ scrape_configs:
       - targets: ['site-a:2112']
 
 # stream it: every badge tap and its decision, live off the bus
-$ nats sub 'acc.*.*.*.evt.tap'
-[#1] acc.hq.door.lobby-main.evt.tap {"user":"Alice Example","allow":true,"reason":"allow_grant"}
+$ nats sub 'acc.*.evt.*.*.tap'
+[#1] acc.hq.evt.door.lobby-main.tap {"user":"Alice Example","allow":true,"reason":"allow_grant"}
 
 # act on it: a rule turns a held-open door into a Helpdesk ticket
 $ nats sub 'helpdesk.cmd.tickets.create'
@@ -375,7 +375,7 @@ import BuiltOnTeaser from '../components/home/BuiltOnTeaser.vue';
  * to NATS subjects and forwarding, which is what dataPaths describes.
  *
  * The snippet block shows real surfaces, not pseudocode: :2112 is rule-router's default
- * metrics listener, acc.{location}.{type}.{thing}.evt.tap is what access controllers
+ * metrics listener, acc.{location}.evt.{type}.{thing}.tap is what access controllers
  * publish per tap, and ACC_STATUS holds one portal.{code} key per door (both from
  * access-control docs/protocol.md; the sample values match its demo rules).
  * helpdesk.cmd.tickets.create and its payload fields are Helpdesk's ingest subject (its
