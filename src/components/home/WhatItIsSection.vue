@@ -69,7 +69,8 @@
             Everything else plugs into the same bus
           </h4>
           <p class="text-sm leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            Telegraf ships JetStream data to whichever time-series database you prefer; eKuiper or
+            A history service in each organization keeps its telemetry in VictoriaMetrics and its
+            events in VictoriaLogs, on hosts you run, for Grafana or Perses to read; eKuiper or
             Benthos handle windowed aggregations and anomaly detection and publish results back for
             the rules to act on. Stone-Age stays small because the heavy jobs stay with the tools
             built for them.

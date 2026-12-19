@@ -66,7 +66,7 @@
             class="dg"
             viewBox="0 20 740 195"
             role="img"
-            aria-label="Physical devices and cloud SaaS platforms publish events and webhooks to NATS JetStream and Rule-Router. The bus feeds live console state, triggers Helpdesk tickets, webhooks, and alerts, and streams history into time-series databases."
+            aria-label="Physical devices and cloud SaaS platforms publish events and webhooks to NATS JetStream and Rule-Router. The bus feeds live console state, triggers Helpdesk tickets, webhooks, and alerts, and a history service in each organization stores telemetry and events in VictoriaMetrics and VictoriaLogs for Grafana or Perses."
           >
             <defs>
               <marker
@@ -111,14 +111,14 @@
 
             <!-- History: Customer Stack -->
             <line x1="308" y1="163" x2="336" y2="163" class="dg-line" marker-end="url(#itArrow)" />
-            <rect x="340" y="140" width="104" height="46" rx="6" class="dg-box dg-box-byo" />
-            <text x="392" y="161" text-anchor="middle" class="dg-title">Telegraf</text>
-            <text x="392" y="176" text-anchor="middle" class="dg-sub">consumer</text>
+            <rect x="340" y="140" width="104" height="46" rx="6" class="dg-box" />
+            <text x="392" y="161" text-anchor="middle" class="dg-title">History</text>
+            <text x="392" y="176" text-anchor="middle" class="dg-sub">one per org</text>
 
             <line x1="444" y1="163" x2="468" y2="163" class="dg-line" marker-end="url(#itArrow)" />
             <rect x="472" y="140" width="112" height="46" rx="6" class="dg-box dg-box-byo" />
-            <text x="528" y="161" text-anchor="middle" class="dg-title">Your TSDB</text>
-            <text x="528" y="176" text-anchor="middle" class="dg-sub">VictoriaMetrics</text>
+            <text x="528" y="161" text-anchor="middle" class="dg-title">Your stores</text>
+            <text x="528" y="176" text-anchor="middle" class="dg-sub">metrics and logs</text>
 
             <line x1="584" y1="163" x2="608" y2="163" class="dg-line" marker-end="url(#itArrow)" />
             <rect x="612" y="140" width="124" height="46" rx="6" class="dg-box dg-box-byo" />
