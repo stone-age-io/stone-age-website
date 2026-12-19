@@ -49,8 +49,8 @@
         </div>
 
         <p class="mt-10 text-sm text-center" :style="{ color: 'var(--color-content-secondary)' }">
-          There's more in the toolbox: the
-          <code class="font-mono text-xs">leaf-sync</code> config mirror and the platform itself.
+          There's more in the toolbox: the platform itself, and the
+          <code class="font-mono text-xs">kit</code> library the reference applications are built on.
           <a
             href="https://github.com/stone-age-io"
             class="underline hover:no-underline"
@@ -100,6 +100,22 @@ const components = [
     color: '#3b82f6',
     blurb:
       'The command-line client: tenant resources with typed flags, NATS publish and subscribe, KV reads, and a tenant pulled down as YAML you review in git and apply back.',
+  },
+  {
+    name: 'Services',
+    href: '/services',
+    icon: 'pi-server',
+    color: '#ef4444',
+    blurb:
+      'Small NATS services in each organization’s account: a watchdog that notices when devices go quiet, history in VictoriaMetrics and VictoriaLogs, and creds-keeper for third-party tools.',
+  },
+  {
+    name: 'Firmware',
+    href: '/firmware',
+    icon: 'pi-bolt',
+    color: '#ec4899',
+    blurb:
+      'An ESP32 as a Thing with no agent in front of it: its own identity, the digital twin, commands and health over NATS, from C++ or an ESPHome component.',
   },
 ];
 

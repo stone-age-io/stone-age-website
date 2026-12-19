@@ -111,9 +111,11 @@
 
             <!-- History: Customer Stack -->
             <line x1="308" y1="163" x2="336" y2="163" class="dg-line" marker-end="url(#itArrow)" />
-            <rect x="340" y="140" width="104" height="46" rx="6" class="dg-box" />
-            <text x="392" y="161" text-anchor="middle" class="dg-title">History</text>
-            <text x="392" y="176" text-anchor="middle" class="dg-sub">one per org</text>
+            <a href="/services">
+              <rect x="340" y="140" width="104" height="46" rx="6" class="dg-box" />
+              <text x="392" y="161" text-anchor="middle" class="dg-title">History</text>
+              <text x="392" y="176" text-anchor="middle" class="dg-sub">one per org</text>
+            </a>
 
             <line x1="444" y1="163" x2="468" y2="163" class="dg-line" marker-end="url(#itArrow)" />
             <rect x="472" y="140" width="112" height="46" rx="6" class="dg-box dg-box-byo" />

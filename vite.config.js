@@ -23,6 +23,8 @@ export default defineConfig({
         agent: path.resolve(__dirname, 'agent.html'),
         stoneCli: path.resolve(__dirname, 'stone-cli.html'),
         ruleRouter: path.resolve(__dirname, 'rule-router.html'),
+        services: path.resolve(__dirname, 'services.html'),
+        firmware: path.resolve(__dirname, 'firmware.html'),
       },
     },
   },

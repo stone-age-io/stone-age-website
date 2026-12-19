@@ -96,6 +96,8 @@ const builtOnLinks = [
   { text: 'Rule-Router', href: '/rule-router' },
   { text: 'Agent', href: '/agent' },
   { text: 'stone CLI', href: '/stone-cli' },
+  { text: 'Services', href: '/services' },
+  { text: 'Firmware', href: '/firmware' },
   { text: 'Access Control', href: '/access-control' },
   { text: 'Kiosk', href: '/kiosk' },
   { text: 'Helpdesk', href: '/helpdesk' }
