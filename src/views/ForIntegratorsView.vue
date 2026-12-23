@@ -5,15 +5,16 @@
       <div class="container">
         <div class="max-w-3xl">
           <p class="text-sm font-semibold uppercase tracking-wide mb-4" :style="{ color: 'var(--color-primary)' }">
-            For security integrators
+            For integrators and MSPs
           </p>
           <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-6" :style="{ color: 'var(--color-content-primary)' }">
             The platform you'd otherwise have to build yourself.
           </h1>
           <p class="text-lg sm:text-xl leading-relaxed mb-8" :style="{ color: 'var(--color-content-secondary)' }">
-            Multi-tenant identity, an event bus, an encrypted mesh, and automation, running on
-            hardware you control, under your brand, with your customers as organizations. You keep the
-            customer relationship and the recurring revenue.
+            When you run equipment for many customers, keeping them apart has to work in the message
+            broker, the network, and the inventory at the same time. Here, adding a customer sets up
+            all three in one step, on hardware you control and under your brand. You keep the customer
+            relationship and the recurring revenue.
           </p>
           <div class="flex flex-col sm:flex-row gap-4">
             <a
@@ -32,14 +33,102 @@
       </div>
     </section>
 
-    <!--
-      Claim two, and per Sales Messaging it is the one that converts: an integrator
-      can start with the customers they already have. Deliberately scoped to what
-      the gateway and the bus actually do (webhook in, API call out, cron poll,
-      native MQTT). It does NOT claim we administer another vendor's panel or take
-      over its authorization, because we do not. Keep it that way.
-    -->
+    <!-- Isolation -->
     <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
+      <div class="container">
+        <div class="max-w-3xl mb-8">
+          <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
+            On the wire, your customers are separated by the broker and the network, not by a database filter
+          </h2>
+          <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
+            Each customer organization gets its own NATS account and its own Nebula certificate
+            authority. The NATS server keeps accounts apart, and a Nebula host trusts only certificates
+            from its own organization's authority. Accounts start isolated, so absent a grant you created, a compromised device in
+            one customer's building has no path into another's. Where you do want traffic to cross, it is
+            an export and a matching import you can point at: a managed organization exports its
+            application events into your own account, remapped under a prefix carrying the customer's
+            identity in a signed token rather than in a payload. The console is the exception: on a
+            shared instance every customer's inventory and issued credentials sit in one database,
+            scoped by access rules we test on every release. On a dedicated instance you also hold
+            your own signing keys, your own database, and your own encryption key, so the isolation
+            boundary is the machine rather than the correctness of our rules.
+          </p>
+        </div>
+
+        <!--
+          Tenancy diagram: the two per-customer boundaries by name, and the path between
+          customers struck out.
+
+          The strike means "not by default", not "impossible": accounts start isolated,
+          and traffic crosses only where an export and a matching import exist. Do not
+          restore an absolute label here. Managed organizations use exactly that
+          mechanism to export their app events into the operator hub account, so an
+          absolute claim would contradict how Helpdesk receives tickets.
+        -->
+        <div class="dg-scroll mb-10">
+          <svg
+            class="dg"
+            viewBox="0 0 720 234"
+            role="img"
+            aria-label="Your dedicated instance holds each customer in its own organization, with its own NATS account and its own Nebula certificate authority. No path exists between two customers unless you grant one."
+          >
+            <rect x="2" y="2" width="716" height="228" rx="10" class="dg-box-instance" stroke-width="1.5" />
+            <text x="20" y="28" class="dg-title">Your dedicated instance</text>
+            <text x="20" y="46" class="dg-sub">your signing keys, your database, your encryption key</text>
+
+            <!-- Customer A -->
+            <rect x="20" y="62" width="210" height="96" rx="8" class="dg-box-org" stroke-width="1.5" />
+            <text x="36" y="88" class="dg-title">Customer A</text>
+            <circle cx="42" cy="110" r="4" class="dg-dot-nats" />
+            <text x="54" y="114" class="dg-sub">own NATS account</text>
+            <circle cx="42" cy="134" r="4" class="dg-dot-nebula" />
+            <text x="54" y="138" class="dg-sub">own Nebula CA</text>
+
+            <!-- Customer B -->
+            <rect x="255" y="62" width="210" height="96" rx="8" class="dg-box-org" stroke-width="1.5" />
+            <text x="271" y="88" class="dg-title">Customer B</text>
+            <circle cx="277" cy="110" r="4" class="dg-dot-nats" />
+            <text x="289" y="114" class="dg-sub">own NATS account</text>
+            <circle cx="277" cy="134" r="4" class="dg-dot-nebula" />
+            <text x="289" y="138" class="dg-sub">own Nebula CA</text>
+
+            <!-- Customer C -->
+            <rect x="490" y="62" width="210" height="96" rx="8" class="dg-box-org" stroke-width="1.5" />
+            <text x="506" y="88" class="dg-title">Customer C</text>
+            <circle cx="512" cy="110" r="4" class="dg-dot-nats" />
+            <text x="524" y="114" class="dg-sub">own NATS account</text>
+            <circle cx="512" cy="134" r="4" class="dg-dot-nebula" />
+            <text x="524" y="138" class="dg-sub">own Nebula CA</text>
+
+            <!-- The path a reader assumes exists -->
+            <path d="M 125 158 V 192 H 360 V 158" class="dg-blocked" />
+            <circle cx="242" cy="192" r="11" class="dg-x-bg" />
+            <line x1="235" y1="185" x2="249" y2="199" class="dg-x" />
+            <line x1="249" y1="185" x2="235" y2="199" class="dg-x" />
+            <text x="242" y="218" text-anchor="middle" class="dg-note">no path unless you grant one</text>
+
+            <text x="700" y="218" text-anchor="end" class="dg-sub">one account and one CA per customer, however many you add</text>
+          </svg>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div v-for="(item, index) in isolationPoints" :key="`iso-${index}`">
+            <h3 class="font-semibold mb-2" :style="{ color: 'var(--color-content-primary)' }">
+              {{ item.title }}
+            </h3>
+            <p class="text-sm leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
+              {{ item.body }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Scoped to what the gateway and the bus actually do: webhook in, API call out,
+      cron poll, native MQTT. It does not claim we administer another vendor's panel
+      or take over its authorization, because we do not.
+    -->
+    <section class="section pt-0" :style="{ backgroundColor: 'var(--color-background)' }">
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
@@ -50,8 +139,8 @@
             both directions and MQTT natively, so systems already running in a customer's buildings, and
             the cloud platforms beside them, can put their events on the bus without new hardware. You
             get automation across their sites now,
-            and replacing a panel becomes a decision you make later, per door, instead of a precondition
-            for the first invoice.
+            and replacing hardware becomes a decision you make later, one device at a time, instead of a
+            precondition for the first invoice.
           </p>
         </div>
 
@@ -142,8 +231,8 @@ stone apply                                # creates and updates, never deletes<
           </h2>
           <p class="leading-relaxed mb-4" :style="{ color: 'var(--color-content-secondary)' }">
             The CLI documents its own surface for AI assistants, so provisioning a site can be a
-            conversation instead of an afternoon. The obvious question in this trade is whether a
-            language model can be trusted near a door. The answer is a short list of boundaries you
+            conversation instead of an afternoon. The obvious question is whether a language
+            model can be trusted near a customer's equipment. The answer is a short list of boundaries you
             can check yourself, not a promise:
           </p>
         </div>
@@ -173,98 +262,8 @@ stone apply                                # creates and updates, never deletes<
       </div>
     </section>
 
-    <!-- Isolation -->
-    <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
-      <div class="container">
-        <div class="max-w-3xl mb-8">
-          <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            On the wire, your customers are isolated by cryptography, not by a database column
-          </h2>
-          <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            Each customer organization gets its own NATS account and its own Nebula certificate
-            authority. Accounts start isolated, so absent a grant you created, a compromised device in
-            one customer's building has no path into another's. Where you do want traffic to cross, it is
-            an export and a matching import you can point at: a managed organization exports its
-            application events into your own account, remapped under a prefix carrying the customer's
-            identity in a signed token rather than in a payload. The console is the exception: on a
-            shared instance every customer's inventory and issued credentials sit in one database,
-            scoped by access rules we test on every release. On a dedicated instance you also hold
-            your own signing keys, your own database, and your own encryption key, so the isolation
-            boundary is the machine rather than the correctness of our rules.
-          </p>
-        </div>
-
-        <!--
-          Tenancy diagram. The claim in the heading is the one a technical buyer will
-          not take on faith, so the picture shows the two per-customer boundaries by
-          name and strikes out the path a reader is already imagining.
-
-          The strike means "not by default", not "impossible": accounts start isolated,
-          and traffic crosses only where an export and a matching import exist. Do not
-          restore an absolute label here. Managed organizations use exactly that
-          mechanism to export their app events into the operator hub account, so an
-          absolute claim would contradict how Helpdesk receives tickets.
-        -->
-        <div class="dg-scroll mb-10">
-          <svg
-            class="dg"
-            viewBox="0 0 720 234"
-            role="img"
-            aria-label="Your dedicated instance holds each customer in its own organization, with its own NATS account and its own Nebula certificate authority. No path exists between two customers unless you grant one."
-          >
-            <rect x="2" y="2" width="716" height="228" rx="10" class="dg-box-instance" stroke-width="1.5" />
-            <text x="20" y="28" class="dg-title">Your dedicated instance</text>
-            <text x="20" y="46" class="dg-sub">your signing keys, your database, your encryption key</text>
-
-            <!-- Customer A -->
-            <rect x="20" y="62" width="210" height="96" rx="8" class="dg-box-org" stroke-width="1.5" />
-            <text x="36" y="88" class="dg-title">Customer A</text>
-            <circle cx="42" cy="110" r="4" class="dg-dot-nats" />
-            <text x="54" y="114" class="dg-sub">own NATS account</text>
-            <circle cx="42" cy="134" r="4" class="dg-dot-nebula" />
-            <text x="54" y="138" class="dg-sub">own Nebula CA</text>
-
-            <!-- Customer B -->
-            <rect x="255" y="62" width="210" height="96" rx="8" class="dg-box-org" stroke-width="1.5" />
-            <text x="271" y="88" class="dg-title">Customer B</text>
-            <circle cx="277" cy="110" r="4" class="dg-dot-nats" />
-            <text x="289" y="114" class="dg-sub">own NATS account</text>
-            <circle cx="277" cy="134" r="4" class="dg-dot-nebula" />
-            <text x="289" y="138" class="dg-sub">own Nebula CA</text>
-
-            <!-- Customer C -->
-            <rect x="490" y="62" width="210" height="96" rx="8" class="dg-box-org" stroke-width="1.5" />
-            <text x="506" y="88" class="dg-title">Customer C</text>
-            <circle cx="512" cy="110" r="4" class="dg-dot-nats" />
-            <text x="524" y="114" class="dg-sub">own NATS account</text>
-            <circle cx="512" cy="134" r="4" class="dg-dot-nebula" />
-            <text x="524" y="138" class="dg-sub">own Nebula CA</text>
-
-            <!-- The path a reader assumes exists -->
-            <path d="M 125 158 V 192 H 360 V 158" class="dg-blocked" />
-            <circle cx="242" cy="192" r="11" class="dg-x-bg" />
-            <line x1="235" y1="185" x2="249" y2="199" class="dg-x" />
-            <line x1="249" y1="185" x2="235" y2="199" class="dg-x" />
-            <text x="242" y="218" text-anchor="middle" class="dg-note">no path unless you grant one</text>
-
-            <text x="700" y="218" text-anchor="end" class="dg-sub">one account and one CA per customer, however many you add</text>
-          </svg>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div v-for="(item, index) in isolationPoints" :key="`iso-${index}`">
-            <h3 class="font-semibold mb-2" :style="{ color: 'var(--color-content-primary)' }">
-              {{ item.title }}
-            </h3>
-            <p class="text-sm leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-              {{ item.body }}
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- What it costs and what you keep -->
-    <section class="section pt-0" :style="{ backgroundColor: 'var(--color-background)' }">
+    <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
@@ -369,18 +368,17 @@ stone apply                                # creates and updates, never deletes<
 
 <script setup>
 /**
- * For Integrators — audience page for the Dedicated SKU buyer.
+ * For Integrators — audience page for integrators and MSPs.
  *
- * Lead claim: "the platform you'd otherwise have to build yourself."
- * Supporting order is deliberate: ownership/durability first (the two arguments a
- * manufacturer-backed competitor cannot make), then labor savings, then AI with the
- * guardrails stated BEFORE the capability, then isolation, then the arithmetic.
+ * Opens with tenant separation, because that is what running many customers
+ * needs first. In the assistants section, state the guardrails before the
+ * capability.
  *
- * No application is sold here. Access Control, Kiosk, and Helpdesk are reference
- * applications (see BuiltOnView); mention one only as an example, and say so.
+ * Access Control, Kiosk, and Helpdesk are reference applications (see
+ * BuiltOnView); mention one only as an example, and say so.
  *
- * Every claim here is backed by shipped behavior. Do not add a capability claim to
- * this page that isn't demonstrable on the reference instance.
+ * Every claim here is backed by shipped behavior. Do not add a capability claim
+ * that isn't demonstrable on the reference instance.
  */
 
 // Scoped to shipped behavior: the rule engine's gateway is bidirectional HTTP,
@@ -413,7 +411,7 @@ const bridgingPoints = [
 const structuralArguments = [
   {
     title: 'Nobody can end-of-life you',
-    body: 'You own the stack: source, data, and keys. There is no dealer program to be restructured, no line to be discontinued, and no renewal where the terms move because someone upstream changed strategy. If we disappeared tomorrow, the binaries you are running keep running.',
+    body: 'You own the stack: source, data, and keys. There is no dealer program to be restructured, no line to be discontinued, and no renewal where the terms move because someone upstream changed strategy. If we disappeared tomorrow, the binaries you are running keep running, and the MIT-licensed source is there for you, or anyone you hire, to maintain.',
   },
   {
     title: 'Your customer stays your customer',
@@ -428,7 +426,7 @@ const iacPoints = [
   'The same CLI reads and writes NATS subjects and JetStream KV, so commissioning and troubleshooting are one tool.',
 ];
 
-// Accuracy constraint, learned the hard way: `stone apply` has no confirmation
+// Accuracy constraint: `stone apply` has no confirmation
 // prompt and no --yes flag. Its only flag is --workspace. An assistant holding a
 // write credential can run it unattended, and any confirmation a reader has seen
 // came from their agent harness asking to run a shell command, not from us. So do
@@ -466,18 +464,11 @@ const guardrails = [
   },
 ];
 
-// What an integrator pays us, by fleet shape. $499 covers the first ten sites
-// across the instance, $29 each thereafter. Keep these in sync with the price
-// sheet and the Dedicated card in CallToAction.
-//
-// Only our side of the ledger is shown. The table this replaced assumed $149
-// resale per customer, which is our own direct Hosted price, so it anchored the
-// channel to list and showed integrators their customers could go around them.
-// What they charge is theirs to decide; what they pay is what they came for.
-//
-// The cells are computed from the price constants rather than typed in, so a
-// price change cannot leave the grid disagreeing with the copy above it. The
-// one-site-per-org floor never binds here because every average is at least 3.
+// Dedicated plan cost by fleet shape: $499 covers the first ten sites across the
+// instance, $29 each thereafter. Keep in sync with the Dedicated card in
+// CallToAction. Cells are computed so the grid cannot disagree with these
+// constants. The one-site-per-org floor never binds here because every average
+// is at least 3.
 const DEDICATED_BASE = 499;
 const DEDICATED_INCLUDED_SITES = 10;
 const DEDICATED_SITE_PRICE = 29;

@@ -14,8 +14,7 @@
             into the rest without rewrites.
           </p>
         </div>
-        <!-- The stack. Named projects matter to the two buyers who read
-             repositories before they read a price sheet. -->
+        <!-- The stack, by project name. -->
         <div>
           <h3 class="section-title">What it is made of</h3>
           <p class="intro-text">
@@ -100,36 +99,14 @@
 
 <script setup>
 /**
- * WhatItIsSection — a short definition and the parts list.
+ * WhatItIsSection — a short definition and the parts list. Depth belongs in the
+ * docs, which the nav links to.
  *
- * This replaces HowItWorksSection, which had grown into a page of its own: an
- * interactive system diagram with four lenses, a sticky control rail, and seven
- * filterable component cards. Three things retired it. The diagram was the most
- * expensive thing on the home page to maintain and the least likely to be read
- * by someone still deciding whether to keep scrolling; the seven cards restated
- * what the stack cards below them already said, one abstraction level down; and
- * the whole apparatus asked a first-time reader to explore an architecture
- * before they had decided they cared. Depth of that kind belongs in the docs,
- * which now has a nav link of its own.
+ * Row 1 is the definition and what it is made of, row 2 is the stack, and row 3
+ * gives the protocols, the tools that plug in, and the single-binary note.
  *
- * Layout: left aligned in rows, like the tour above it. Row 1 puts the
- * definition and the "made of" paragraph side by side, row 2 is the stack,
- * row 3 gives the protocols, the off-ramps and the single-binary note a card
- * each. They used to trail the stack one under another, centered and full
- * width by turns, and read as leftovers.
- *
- * What survived is what a reader needs here: one paragraph saying what the
- * thing is, the named projects underneath it, the protocols it already speaks,
- * and the single-binary claim. The audience pages carry the argument; this
- * section only has to make the product legible.
- *
- * The heading avoids "built on" on purpose. That phrase is taken: Built On is
- * the hub for the components and reference applications, linked from the nav
- * and teased, components only, in the section directly below this one.
- *
- * No docs link closes this section. The nav carries one permanently and the
- * Get Started section further down has "Read Documentation" as a button;
- * a third inside one scroll would read as pleading rather than helpful.
+ * The heading avoids "built on": Built On is the hub page for the components and
+ * reference applications.
  */
 
 const protocols = [
@@ -143,7 +120,7 @@ const protocols = [
  * The stack. Each upstream project states the capability a removed component
  * card used to carry: provisioning under PocketBase, leaf nodes and live state
  * under NATS, outbound-only connections under Nebula. The fourth card is ours,
- * so a reader can tell which parts we are on the hook for.
+ * so a reader can tell which part is ours.
  */
 const stack = [
   {

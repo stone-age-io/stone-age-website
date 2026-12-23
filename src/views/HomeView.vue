@@ -13,7 +13,7 @@
  * Home page view.
  *
  * Section flow (concrete before architecture):
- * 1. Hero: what it does, plus the audience split into the two buyer pages
+ * 1. Hero: what it does, plus the audience split into the two audience pages
  * 2. Screenshots: visual proof of the console, with no visible header so it
  *    reads as a continuation of the hero
  * 3. What It Is: the definition and the stack underneath, once the reader has
@@ -25,15 +25,6 @@
  *
  * Backgrounds alternate: tour (base), What It Is (alt), Built On (base, passed
  * in because the teaser defaults to alt for the IT page), then the CTA.
- *
- * Three sections were removed rather than rewritten. PillarsSection led with a
- * radio-network analogy and restated the architecture a third time; its only
- * unique content (the component stack and the single-binary note) survives in
- * What It Is. BenefitsSection restated isolation, static binaries,
- * outbound-only connections, and edge autonomy, all of which are covered
- * better on the two audience pages. HowItWorksSection was an interactive
- * architecture explorer that outgrew a home page; What It Is keeps its parts
- * list, and the nav now links to the docs for anyone who wants the depth.
  *
  * Hero is eagerly loaded; everything else lazy-loads for performance.
  */

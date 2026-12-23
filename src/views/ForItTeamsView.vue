@@ -359,17 +359,11 @@ $ stone kv get ACC_STATUS portal.lobby-main
 import BuiltOnTeaser from '../components/home/BuiltOnTeaser.vue';
 
 /**
- * For IT Teams — audience page for the IT-literate end customer.
+ * For IT Teams — audience page for IT and operations teams.
  *
- * Lead claim: the appliance contrast. The systems this team inherited should
- * behave like the ones it chose.
- *
- * Do not reframe this page around "building data" again. BMS and smart-building
- * language files it under a facilities budget, and IT does not buy a BMS while
- * facilities does not buy a message bus. Doors and badges stay as examples
- * because they are concrete and they differentiate; they are not the category.
- * The strip shows components, not applications: the applications are reference
- * projects, and a hosted account is not sold as including them.
+ * Doors and badges are examples here, not the category. The strip shows
+ * components, not applications: the applications are reference projects, and a
+ * hosted account does not include them.
  *
  * Accuracy note: rule-router exposes a Prometheus endpoint with a documented metric
  * catalogue (see its docs/12-observability.md). The platform console does NOT expose

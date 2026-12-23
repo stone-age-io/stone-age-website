@@ -56,110 +56,23 @@
 import PricingCard from '../pricing/PricingCard.vue';
 
 /**
- * Pricing section, headed "Get started".
+ * Pricing section, headed "Get started". The anchor stays `pricing`: /#pricing
+ * links and the footer's "Pricing" entry land here.
  *
- * The heading names the job rather than the artefact: the section carries three
- * plans, a demo request, the integrator page, GitHub, the docs, and a contact
- * link, which is more than a price list. Two things keep the rename from
- * reading as price-hiding. The anchor stays `pricing`, so /#pricing links and
- * the footer's literal "Pricing" entry still land here; and the price framing
- * is the first line under the heading, because the buyers here are integrators
- * and MSPs who came to find a number and resent being made to hunt for it.
+ * Prices also appear in ForItTeamsView (Hosted) and ForIntegratorsView
+ * (Dedicated). Change them together.
  *
- * Prices match the price sheet exactly: $149 Hosted with 3 sites and a $49
- * per-site step, $499 Dedicated with 10 sites pooled across the instance and a
- * $29 per-site step. Site is the meter on every tier. Dedicated used to charge
- * per customer organization, which priced a 40-site customer the same as a
- * 1-site one while capacity cost grew with sites, and let any end user past 10
- * sites buy Dedicated for less than Hosted. Charging both tiers by site makes
- * revenue follow cost, and makes Dedicated the deliberate upgrade for a large
- * single estate rather than a leak.
- *
- * Organizations on Dedicated are unlimited, which reverses an earlier rule
- * against publishing that. The rule existed because the per-org step was the
- * only expansion revenue; sites carry that now. What stops an org from being
- * free is the floor: every organization counts as at least one site. Without
- * it, a customer connected only through vendor clouds has zero sites and costs
- * storage, automation, and a NATS account against no revenue. Keep that floor
- * in the site definition under the cards.
- *
- * The $29 step keeps an integrator's cost per customer below the Hosted price
- * at every customer size, so the channel has room to mark up without the page
- * suggesting what to charge. Do not reintroduce a resale price or margin
- * table: the old one assumed $149 resale, which is the direct Hosted price,
- * and showed integrators that their customers could go around them.
- *
- * Capacity is described, never promised as infinite. The framing line used to
- * say "everything in it is included" and the Hosted card "however many doors,
- * cameras, and devices are in them", which read as unlimited compute and
- * storage on plans that run on real disks. What the page promises now is the
- * absence of a per-door or per-device fee, plus fair-use headroom sized for a
- * typical facility, and the second note under the cards says what happens past
- * it: high-frequency streaming, long retention, and enterprise-scale workloads
- * move to dedicated capacity. That keeps the advantage over per-door pricing
- * while making a capacity review routine stewardship rather than a broken
- * promise. Do not reintroduce "however many", "everything included", or "no
- * renegotiation at a threshold", here or on the audience pages that repeat
- * these terms (ForItTeamsView, ForIntegratorsView).
- *
- * "Customer" means the integrator's customer and belongs only on the Dedicated
- * card, where a possessive makes that explicit: "your customers". Hosted reads
- * "for end users" because the buyer there operates the building and is nobody's
- * customer in this vocabulary. The two used to disagree, with Hosted sold to
- * "end customers" and Dedicated counting "customer organizations", which left
- * the word meaning the reader on one card and the reader's client on the next.
- * The system diagram labels its boundary "Site" for the same reason.
- *
- * The meter is "site", in the framing line and on the card alike. The line
- * used to say "per location" and "everything in the building", three words
- * for one unit, and Location is a record in the console that can be a single
- * room, so "per location" read as per room. A site has no record of its own,
- * so the plain-English definition under the cards is the contract: a place
- * where equipment connects directly. Anything that reaches the platform only
- * through a vendor's cloud is part of that cloud, not a site. Without that,
- * every truck in a fleet, or each of forty single-inverter solar installs,
- * could be read as a site at $49 apiece, and the buyer connecting their SaaS
- * silos is exactly the one who would stop reading there.
- *
- * The definition states the rule and lists nothing, for the same reason the
- * hero subhead is a range: a list reads as the whole scope. It used to name
- * "a building, a campus, a yard" and "vehicles, drones and energy systems",
- * which told a pump station it was not a site and a telematics buyer that
- * only three kinds of cloud were covered. Keep examples like those in quotes
- * and in this comment, not on the page.
- *
- * Self-hosted is a card on purpose. Adoption is the only usage signal this
- * business has while it has no customers, and hiding the open-source option
- * from the buyers most likely to read the repository would cost more than it
- * saves. Four rules keep it from competing with the paid tiers, and all four
- * were broken by the version this replaced:
- *
- *   1. It is listed last and is never the highlighted card.
- *   2. Its bullets describe what the operator takes on, not what they get.
- *      The old card advertised "unlimited organizations / unlimited devices",
- *      which made the free tier look more generous than Dedicated and made
- *      Dedicated look like the crippled one.
- *   3. Its CTA is a weaker verb than the paid CTAs. "View on GitHub", never
- *      "Download".
- *   4. It promises community support only. Self-hosters generate support load
- *      against no revenue, so nothing here may imply a response commitment.
- *
- * Read together, the paid cards are the same software plus somebody else's
- * operations, which is what they actually are.
- *
- * Paid support for self-hosters is a clause on the free card's last bullet,
- * not a fourth card. Buyers who must self-host (regulated, air-gapped, OT) are
- * worth reaching, and that card is where they are reading; a priced card beside
- * the free one would make self-hosting look like a lead offer and break rule 1.
- * It carries no price: support terms, like founding-partner terms, are a
- * conversation, reached through Contact Us below the cards. Rule 4 still holds,
- * since the free card promises community support only and names the paid
- * option as a separate thing.
- *
- * Only two notes sit under the cards, the site definition and fair use, because
- * both qualify the paid cards' meters. "All three run the same binaries" used
- * to be a third; it repeated the Self-hosted card's first bullet, and the
- * self-host-then-move story is told on ForItTeamsView.
+ * Terms used on the page:
+ *   - Site is the only meter, on every plan. The definition under the cards
+ *     says what counts as one. Do not say "location": a Location is a record in
+ *     the console and can be a single room.
+ *   - "Customer" means the integrator's customer, and only the Dedicated card
+ *     uses it.
+ *   - Capacity is fair use, never unlimited. The second note under the cards
+ *     says what happens past it.
+ *   - The Self-hosted card promises community support only. Do not add a
+ *     response time here that SECURITY.md in the platform repository does not
+ *     also commit to.
  */
 
 const pricingPlans = [
@@ -207,7 +120,7 @@ const pricingPlans = [
       'The same binaries we run, under an open-source licence',
       'Nothing held back: no open-core edition, no feature gates',
       'You run the control plane, hold the keys, and own the backups',
-      'Community support through GitHub issues; paid support with SLAs available'
+      'Community support through GitHub issues; paid support by arrangement'
     ],
     ctaText: 'View on GitHub',
     ctaLink: 'https://github.com/stone-age-io/platform',
