@@ -13,6 +13,7 @@ const project = {
   name: 'Access Control',
   tagline: 'Badge-in access control where every door keeps deciding locally, even when the internet dies.',
   github: 'https://github.com/stone-age-io/access-control',
+  docs: 'https://docs.stone-age.io/doc/access-control',
   description: [
     'A NATS-native physical access control system. A central control plane is the system of record for cardholders, roles, access groups, schedules, and doors. Policy is mirrored to NATS KV, and edge controllers make every grant/deny decision locally with a pure, table-tested function. No network round-trip per badge tap.',
     'Controllers drive real hardware: OSDP badge readers over RS485, relay-driven locks and door inputs via GPIO or I2C expanders. Every event, from badge taps to door alarms, flows back through JetStream into a complete, rebuildable audit trail.',

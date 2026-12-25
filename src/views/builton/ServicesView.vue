@@ -17,6 +17,7 @@ const project = {
   name: 'Services',
   tagline: 'Small NATS services that run in each organization’s account: notice silence, keep history, and keep credentials current.',
   github: 'https://github.com/stone-age-io/services',
+  docs: 'https://docs.stone-age.io/doc/services',
   description: [
     'Rule-router reacts to each message as it arrives, and it is stateless by design. Some jobs need state over time instead: noticing that a message stopped arriving, or keeping months of readings. The services cover those jobs. Each one runs inside one organization’s NATS account, with its own Thing and its own credential, so it reaches nothing outside that customer.',
     'They are all built the same way: one static binary and one container image per service, configured by environment variables only, discoverable as a NATS micro service, and reporting on the same /api/ready and /metrics endpoints as the rest of the platform.',

@@ -13,6 +13,7 @@ const project = {
   name: 'Agent',
   tagline: 'A lightweight system service for every device: telemetry, service control, and whitelisted commands in under 50 MB of RAM.',
   github: 'https://github.com/stone-age-io/agent',
+  docs: 'https://docs.stone-age.io/doc/agent',
   description: [
     'The per-device daemon of the Stone-Age stack. Install it on a gateway, server, or industrial PC and it publishes heartbeats and system telemetry over NATS, controls local services, and executes whitelisted commands, all from a single static Go binary with no runtime dependencies.',
     'Built for the boxes you can’t easily reach: graceful shutdown, panic recovery in every handler, TLS 1.2+ enforced, and command output capped so a runaway process can’t take the agent down with it.',

@@ -19,6 +19,7 @@ const project = {
   name: 'stone CLI',
   tagline: 'The platform from a terminal: tenant resources, NATS, and KV in one binary, with your configuration as a folder of YAML you keep in git.',
   github: 'https://github.com/stone-age-io/stone-cli',
+  docs: 'https://docs.stone-age.io/doc/platform/stone-cli',
   description: [
     'stone is the command-line client for a Stone-Age control plane. It manages things, locations, thing types, and the rest of a tenant\'s records with typed flags, and it publishes, subscribes, and reads KV on the same bus the devices use. Prebuilt for Linux, macOS, and Windows on amd64 and arm64.',
     'Its pull and apply commands turn a tenant into a directory with one YAML file per record. Review a change with git diff, then apply it. Apply creates and updates but never deletes, so a re-run is safe and a mistake stays recoverable.',

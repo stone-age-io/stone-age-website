@@ -18,6 +18,7 @@ const project = {
   name: 'Firmware',
   tagline: 'An ESP32 as a first-class device on the platform, with no agent or gateway in front of it. In C++, or in ESPHome YAML.',
   github: 'https://github.com/stone-age-io/stone-esp32',
+  docs: 'https://docs.stone-age.io/doc/firmware',
   description: [
     'A microcontroller can be a Thing in its own right: its own identity, its own credential, and its own place in the subject namespace. stone-esp32 gives an ESP32 the same conventions the edge agent uses: events under its subject prefix, reported and desired state in the digital twin, and commands and health as a NATS micro service. It reproduces those conventions and invents none.',
     'For a device whose sensors ESPHome already reads, the ESPHome component puts the same library behind a few lines of YAML. Underneath both is nats-esp32, our general-purpose NATS client for ESP-IDF, tested against a real nats-server on an emulated ESP32 on every push.',

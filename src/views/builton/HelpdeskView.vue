@@ -13,6 +13,7 @@ const project = {
   name: 'Helpdesk',
   tagline: 'A service desk for people who run other people’s infrastructure: reactive support tickets and proactive field work in one binary.',
   github: 'https://github.com/stone-age-io/helpdesk',
+  docs: 'https://docs.stone-age.io/doc/helpdesk',
   description: [
     'A service desk for MSPs and platform operators. It handles reactive support tickets and the proactive side of running infrastructure: projects, installations, and on-site field work. One Go binary embeds PocketBase and a Vue SPA with two front doors, a staff app for agents and a self-service portal for requesters, so deployment is copying a file to the box.',
     'The signature feature is machine-generated tickets. Customer devices and automation publish over NATS and tickets appear with unforgeable, subject-based provenance; humans file through the portal, the staff app, or an authenticated webhook. Every on-site visit, logged hour, and project rolls up to the ticket, which stays the canonical ledger.',

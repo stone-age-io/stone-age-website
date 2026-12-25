@@ -13,6 +13,7 @@ const project = {
   name: 'Rule-Router',
   tagline: 'A NATS-native rule engine. Router, HTTP gateway, and cron scheduler in one binary, with one YAML syntax.',
   github: 'https://github.com/skeeeon/rule-router',
+  docs: 'https://docs.stone-age.io/doc/rule-router',
   description: [
     'The automation layer of the Stone-Age stack: a stateless-per-message rule engine that evaluates events in microseconds. Rules are declarative YAML with a single trigger-condition-action shape, whether the trigger is a NATS subject, an inbound webhook, or a cron schedule.',
     'Durable state is kept in NATS KV, so rules can deduplicate alarms, track presence, and rate-limit actions, and you can restart the engine or run several copies of it. Rules load from files or a NATS KV bucket, and a change is picked up without a restart.',

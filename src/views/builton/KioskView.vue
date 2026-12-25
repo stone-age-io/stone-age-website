@@ -13,8 +13,9 @@ const project = {
   name: 'Kiosk',
   tagline: 'Self-service checkout for tool cribs and storerooms. Scan a badge, scan items, walk away.',
   github: 'https://github.com/stone-age-io/kiosk',
+  docs: 'https://docs.stone-age.io/doc/kiosk',
   description: [
-    'A self-service checkout kiosk for tool cribs and consumable storerooms. One ~40 MB Go binary embeds PocketBase, SQLite, and a touch-friendly Vue UI, so deployment is copying a file to the edge box. Workers identify by badge scan; no logins at the kiosk.',
+    'A self-service checkout kiosk for tool cribs and consumable storerooms. One Go binary, under 40 MB, embeds PocketBase, SQLite, and a touch-friendly Vue UI, so deployment is copying a file to the edge box. Workers identify by badge scan and never sign in at the kiosk.',
     'Two optional binaries share its code: a central controller that combines a fleet of kiosks into one ledger, and a timeclock page where workers clock in and out from their phones.',
   ],
   image: {
@@ -29,25 +30,25 @@ const project = {
       icon: 'pi-id-card',
       color: '#3b82f6',
       title: 'Badge-scan checkout',
-      text: 'The kiosk box is the trust boundary: scan a badge, scan items, done. Serialized tools and quantity-tracked consumables in the same flow.',
+      text: 'The kiosk box is the trust boundary: scan a badge, scan items, confirm. Serialized tools and quantity-tracked consumables in the same flow.',
     },
     {
       icon: 'pi-clock',
       color: '#f59e0b',
       title: 'Timeclock',
-      text: 'Workers punch in and out from their phones. Optional interlocks: require clock-in before checkout, block clock-out with tools still open.',
+      text: 'Workers punch in and out at the kiosk or from their phones. Optional interlocks: require clock-in before checkout, block clock-out with tools still open.',
     },
     {
       icon: 'pi-wifi',
       color: '#ec4899',
       title: 'Offline-first',
-      text: 'The local database is authoritative. If NATS goes down, the kiosk keeps checking out; events buffer and sync when connectivity returns.',
+      text: 'The local database is authoritative. If NATS goes down, the kiosk keeps checking out and sends its events when the connection returns. After a long outage or a restart, an admin can send the history again.',
     },
     {
       icon: 'pi-wrench',
       color: '#6366f1',
       title: 'Instance lifecycle',
-      text: 'Serialized units carry barcodes, RFID EPCs, or BLE IDs, with per-unit maintenance and retirement states. An RFID reader can scan a counter, or compare a cabinet with what should be in it.',
+      text: 'Serialized units carry a barcode and, if you use RFID, a tag, with per-unit maintenance and retirement states. An optional RFID reader can scan a counter, or compare a cabinet with what should be in it.',
     },
   ],
   stoneAge: {
