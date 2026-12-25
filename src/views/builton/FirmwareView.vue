@@ -26,7 +26,7 @@ const project = {
     {
       icon: 'pi-id-card',
       color: '#3b82f6',
-      title: 'A Thing, not a client',
+      title: 'Its own identity',
       text: 'The device connects with its own Thing’s credential and publishes under its own subjects. Revoke it in the console and that one device is out, with nothing shared to rotate.',
     },
     {
@@ -56,7 +56,7 @@ const project = {
     {
       icon: 'pi-check-circle',
       color: '#6366f1',
-      title: 'Honest about testing',
+      title: 'Test status for every feature',
       text: 'Every client feature is marked tested, unit tested or unverified, and each release is checked by hand on real boards. You know what has been proven before you ship it.',
     },
   ],

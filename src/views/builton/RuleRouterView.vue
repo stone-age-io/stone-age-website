@@ -15,7 +15,7 @@ const project = {
   github: 'https://github.com/skeeeon/rule-router',
   description: [
     'The automation layer of the Stone-Age stack: a stateless-per-message rule engine that evaluates events in microseconds. Rules are declarative YAML with a single trigger-condition-action shape, whether the trigger is a NATS subject, an inbound webhook, or a cron schedule.',
-    'Durable state lives in NATS KV rather than in the engine, so rules can deduplicate alarms, track presence, and rate-limit actions while the engine itself stays horizontally scalable and trivially restartable.',
+    'Durable state is kept in NATS KV, so rules can deduplicate alarms, track presence, and rate-limit actions, and you can restart the engine or run several copies of it.',
   ],
   features: [
     {

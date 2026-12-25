@@ -8,21 +8,18 @@
     
     <div class="container relative z-10">
       <div class="max-w-4xl">
-        <!-- "Simple." stays whole so it never splits off mid-word; the first
-             sentence is too long to hold on one line on a phone, so it wraps
-             normally. Keep the span on the same line as the text before it:
-             Vue drops whitespace between tags when it holds a newline. -->
         <!-- Line height rides on each size (/tight): text-5xl and text-6xl set
-             line-height 1 themselves, which overrode a separate leading-* and
-             let the q of "equipment" touch the k of "talk". -->
+             line-height 1 themselves, which overrides a separate leading-* and
+             lets descenders touch the line below. -->
         <h1 class="text-3xl/tight sm:text-4xl/tight md:text-5xl/tight lg:text-6xl/tight font-bold mb-6 text-white text-balance">
-          Make your equipment and your apps talk. <span class="whitespace-nowrap">Simple.</span>
+          Run equipment for many customers on one platform you own.
         </h1>
 
         <p class="text-lg sm:text-xl md:text-2xl mb-8 text-gray-200 font-light leading-relaxed max-w-3xl text-pretty">
-          One open-source platform for everything from the door controllers, sensors
-          and machines on your sites to the cloud services you log into separately today. It
-          starts as a single program, and nothing gets ripped out to make room for it.
+          Every device you connect, such as a door controller or a site gateway, is one record
+          that holds its inventory entry, login, messaging identity and network certificate.
+          Customers are kept apart on the message bus and on the network. The platform is open
+          source, and nothing gets ripped out to make room for it.
         </p>
 
         <p class="text-xs text-gray-400 uppercase tracking-widest mb-4 font-semibold">
@@ -55,12 +52,11 @@
 /**
  * Hero section.
  *
- * Leads with concrete nouns; the architecture belongs to "What it is" below.
+ * Speaks to integrators and MSPs first. It has to say that a device is one
+ * record and that customers are kept apart. The index.html description and the
+ * footer repeat this definition, so change them together.
  * The equipment named is an example, not the scope, so do not narrow it to
  * buildings. Name a vendor on this site only once a recipe for it ships.
- *
- * "Simple." is about how it starts, which the subhead says. It is not a claim
- * that a full deployment has few parts.
  *
  * The two buttons lead to the audience pages.
  */

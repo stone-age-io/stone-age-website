@@ -40,7 +40,7 @@ const project = {
       icon: 'pi-lock',
       color: '#f59e0b',
       title: 'Whitelisted commands',
-      text: 'Remote execution only from an explicit allowlist, with enforced timeouts and a 10 MB output cap. No shells, no surprises.',
+      text: 'Remote execution only from an explicit allowlist, with enforced timeouts and a 10 MB output cap.',
     },
     {
       icon: 'pi-file',

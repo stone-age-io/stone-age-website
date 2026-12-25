@@ -9,8 +9,8 @@
             </HomeLink>
           </h3>
           <p class="text-gray-300">
-            An open-source control plane for connected operations on infrastructure you own.
-            Independent single-binary components, unified by a real-time messaging fabric, without vendor lock-in.
+            Run equipment for many customers on one platform you own. Open source, built on
+            NATS, Nebula and PocketBase.
           </p>
         </div>
         <div>

@@ -8,13 +8,13 @@
             For IT and operations teams
           </p>
           <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-6" :style="{ color: 'var(--color-content-primary)' }">
-            The systems your team inherited should run like the systems it chose.
+            Put your equipment and your cloud services on one message bus.
           </h1>
           <p class="text-lg sm:text-xl leading-relaxed mb-8" :style="{ color: 'var(--color-content-secondary)' }">
-            Cellular routers, power systems, cameras, door controllers, and cloud SaaS platforms usually arrive
-            as isolated silos with their own proprietary dashboards. Here every physical event and SaaS webhook
-            is a message on an open bus, on hardware you own: scrape it, stream it, retain it, and act on it
-            alongside the rest of your infrastructure.
+            Cellular routers, power systems, cameras, door controllers and cloud SaaS platforms usually each
+            come with their own dashboard. Here, what they report becomes messages on an open bus, on your own
+            hardware or in an account we host. You can send those messages to the monitoring tools you already
+            run, and write rules that act on them.
           </p>
           <div class="flex flex-col sm:flex-row gap-4">
             <a
@@ -35,8 +35,8 @@
 
     <BuiltOnTeaser
       background="var(--color-background)"
-      heading="What runs on it"
-      subtitle="You do not start from an empty bus. These open-source components run on it: automation at each site, an agent on each box, and a CLI for your own scripts and pipelines."
+      heading="Components that run on it"
+      subtitle="Open-source components for automation at each site, an agent on each box, and a CLI for your own scripts and pipelines."
     />
 
     <!-- The silo contrast -->
@@ -44,14 +44,13 @@
       <div class="container">
         <div class="max-w-3xl mb-10">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            No silo, no export button
+            Subscribe to your own events
           </h2>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            Most access control, kiosk, and telemetry systems keep their data inside a vendor's cloud,
-            and the integration story is a CSV download or a paid API tier. Here the event stream is the product
-            surface. Everything that happens is a message on a subject you can subscribe to, with
-            JetStream retention behind it, so bringing it into your existing observability stack is
-            plumbing rather than a procurement exercise.
+            Many access control, kiosk and telemetry products keep their data in the vendor's cloud, and you
+            get it out with a CSV download or a paid API tier. Here, events are messages on subjects you can
+            subscribe to, and JetStream can store them, so you can feed them straight into the observability
+            stack you already have.
           </p>
         </div>
 
@@ -173,18 +172,21 @@ $ stone kv get ACC_STATUS portal.lobby-main
 {"code":"lobby-main","location":"hq","door":"closed","posture":"secure","held":false}</code></pre>
         </div>
 
+        <p class="mt-4 text-sm max-w-3xl" :style="{ color: 'var(--color-content-secondary)' }">
+          The door and ticket examples come from our access control and helpdesk reference applications.
+          They are open source and you run them yourself; a hosted account does not include them.
+        </p>
+
         <p class="mt-8 text-sm max-w-3xl" :style="{ color: 'var(--color-content-secondary)' }">
-          We don't build the time-series database and we don't build the dashboard. Prometheus,
-          VictoriaMetrics, Grafana, and Perses already do those jobs well, and our job is to make sure
-          yours works.
+          The console shows live state. For long-term storage and charts, use Prometheus,
+          VictoriaMetrics, Grafana or Perses, which already do those jobs well.
         </p>
       </div>
     </section>
 
     <!--
-      The vendor-cloud section. The hero argues against the appliance with a
-      vendor cloud behind it, so this states the position precisely: against
-      silos, not against clouds. Scoped to shipped behavior: the gateway takes
+      The vendor-cloud section. The page is against silos, not against vendor
+      clouds, and this section says so. Scoped to shipped behavior: the gateway takes
       webhooks, the scheduler polls APIs, and nats-auth-manager refreshes tokens
       into the tenant's own KV. Categories only until a recipe ships.
     -->
@@ -192,11 +194,11 @@ $ stone kv get ACC_STATUS portal.lobby-main
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            Keep the vendor clouds. Lose the silos.
+            Connect the vendor clouds you already use
           </h2>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
             Routers, energy monitors, cameras, access controllers, and business SaaS platforms (CRMs, ERPs, ticketing)
-            each come with their own dashboard and their own API. The automation layer polls those APIs on a schedule and
+            each have their own API. The automation layer polls those APIs on a schedule and
             receives their webhooks, so their events land on the same bus as your physical equipment, and one rule can
             act on both. API tokens refresh themselves and are stored in your organization's own account on the bus,
             readable only by the identities you give access to.
@@ -249,7 +251,7 @@ $ stone kv get ACC_STATUS portal.lobby-main
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            Runs where you decide, on hardware you own
+            Run it yourself, or let us run it
           </h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -273,18 +275,21 @@ $ stone kv get ACC_STATUS portal.lobby-main
       <div class="container">
         <div class="max-w-3xl">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            Decisions happen on site, not on a network round trip
+            A site keeps running when the WAN drops
           </h2>
           <p class="leading-relaxed mb-4" :style="{ color: 'var(--color-content-secondary)' }">
-            Every site runs a leaf node with a local mirror of its own configuration and a local copy of
-            device state. Access decisions, automation rules, and recording all happen on site. When the
-            WAN drops, doors still open, badges still work, and rules still fire. The site queues its
-            events and reconciles when the link returns.
+            A gateway gives a site its own message bus and a local copy of the device state you choose to
+            sync. During an outage, equipment there can still exchange messages, and rules that run on
+            site still fire. If you store events in a stream on site, the hub can collect them when the
+            link returns.
+          </p>
+          <p class="leading-relaxed mb-4" :style="{ color: 'var(--color-content-secondary)' }">
+            If the control plane itself is down, console logins and configuration changes wait until it is
+            back. The site does not need it to keep working.
           </p>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            That also keeps the control plane out of the critical path of your physical operations. An
-            outage upstream costs you configuration changes and dashboards while the building keeps
-            running.
+            In our access control reference application, each door decides from its own copy of the policy,
+            so badges work through an outage too.
           </p>
         </div>
       </div>
@@ -295,17 +300,15 @@ $ stone kv get ACC_STATUS portal.lobby-main
       <div class="container">
         <div class="max-w-3xl">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            Bring your own model, too
+            Use the AI model you choose
           </h2>
           <p class="leading-relaxed mb-4" :style="{ color: 'var(--color-content-secondary)' }">
-            Object detection runs on the edge box next to the cameras, so video stays in the
-            building. And because the platform's whole surface is a documented CLI over an
-            open API, pointing an assistant at your own inventory is a matter of giving it a read-only
-            credential, with whichever model you choose, including one running inside your own network.
+            The platform has a documented CLI over an open API, so you can give an AI assistant a read-only
+            login and ask it about your inventory. The model can be one that runs inside your own network.
           </p>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            Same principle as everything above. Bring your own dashboard. Bring your own model. Own the
-            infrastructure underneath both.
+            If you run object detection on a box next to the cameras, it can publish its events to the bus
+            and the video can stay in the building.
           </p>
         </div>
       </div>
@@ -322,14 +325,13 @@ $ stone kv get ACC_STATUS portal.lobby-main
             Look at a running system
           </h2>
           <p class="leading-relaxed mb-4" :style="{ color: 'var(--color-content-secondary)' }">
-            We'll give you a read-only login to a live reference environment rather than a slide deck.
+            We'll give you a read-only login to a live reference environment.
           </p>
           <p class="leading-relaxed mb-6" :style="{ color: 'var(--color-content-secondary)' }">
             A hosted account is <strong :style="{ color: 'var(--color-content-primary)' }">$149/month</strong>
             for the full platform across up to three sites, and $49/month for each site after that,
-            with no per-door or per-device licensing fees to penalize adding equipment. The source is
-            open and the binaries are yours, so nothing you build on top of it depends on us still being
-            here in five years.
+            with no per-door or per-device fees. You can run the same open-source binaries yourself, so what
+            you build does not depend on us staying in business.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -363,7 +365,12 @@ import BuiltOnTeaser from '../components/home/BuiltOnTeaser.vue';
  *
  * Doors and badges are examples here, not the category. The strip shows
  * components, not applications: the applications are reference projects, and a
- * hosted account does not include them.
+ * hosted account does not include them. The page says so under the snippet, so
+ * do not promise working doors or badges as a platform feature.
+ *
+ * WAN claims are scoped to what a leaf node does: local pub/sub, synced KV buckets,
+ * and rules only where rule-router runs on site. Stored events reach the hub only
+ * where a hub stream sources from the site's stream (docs: leaf-nodes.md section 6).
  *
  * Accuracy note: rule-router exposes a Prometheus endpoint with a documented metric
  * catalogue (see its docs/12-observability.md). The platform console does NOT expose
@@ -394,11 +401,11 @@ const dataPaths = [
   },
   {
     title: 'Stream it',
-    body: 'Every event is a message on a NATS subject with JetStream retention. Subscribe and forward it wherever it belongs: a warehouse, a TSDB, a webhook, or another site. No proprietary transport in the way.',
+    body: 'Every event is a message on a NATS subject with JetStream retention. Subscribe and forward it wherever it belongs: a warehouse, a TSDB, a webhook, or another site.',
   },
   {
     title: 'Query it',
-    body: 'Device state lives in JetStream key-value buckets you can read directly, and the whole management API is plain REST with an admin UI in front of it. Nothing is hidden behind an integration tier.',
+    body: 'Device state lives in JetStream key-value buckets you can read directly, and the whole management API is plain REST with an admin UI in front of it.',
   },
 ];
 const cloudIntegrations = [
@@ -418,7 +425,7 @@ const cloudIntegrations = [
 const deployPoints = [
   {
     title: 'Small static binaries',
-    body: 'Control plane, automation engine, and edge agent are single Go binaries. Bare metal, a VM, an industrial router, or a Raspberry Pi. If you can copy a file, you can deploy it.',
+    body: 'Control plane, automation engine, and edge agent are single Go binaries that run on bare metal, a VM, an industrial router, or a Raspberry Pi. You deploy each one by copying a file.',
   },
   {
     title: 'SQLite for management, NATS for throughput',
@@ -426,11 +433,11 @@ const deployPoints = [
   },
   {
     title: 'No inbound connections from the internet',
-    body: 'Devices and sites initiate every connection to the platform outbound. No port forwarding, no inbound firewall exceptions, and NAT traversal handles LTE, 5G, and restrictive corporate networks. Local listeners, such as a metrics endpoint, stay on your own network.',
+    body: 'Devices and sites initiate every connection to the platform outbound. You need no port forwarding or inbound firewall exceptions, and NAT traversal handles LTE, 5G, and restrictive corporate networks. Local listeners, such as a metrics endpoint, stay on your own network.',
   },
   {
     title: 'Self-host or hosted, same binary',
-    body: 'Run it yourself under an open-source license, or let us run it. The migration path between the two is the same binary.',
+    body: 'Run it yourself under an open-source license, or let us run it. Both use the same binaries, so you can move between them.',
   },
 ];
 </script>

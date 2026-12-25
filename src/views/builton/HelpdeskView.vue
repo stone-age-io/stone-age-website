@@ -34,7 +34,7 @@ const project = {
       icon: 'pi-map-marker',
       color: '#f59e0b',
       title: 'Visits and lite dispatch',
-      text: 'Promote any ticket to on-site work: schedule a tech, drive a mobile Arrive → timer → Complete work view, and track a trustworthy who-went-when history without touching the ticket schema.',
+      text: 'Promote any ticket to on-site work: schedule a tech, work from a mobile view with Arrive, timer and Complete steps, and track a trustworthy who-went-when history without touching the ticket schema.',
     },
     {
       icon: 'pi-clock',
@@ -59,7 +59,7 @@ const project = {
     title: 'How it uses Stone-Age',
     points: [
       'Embedded PocketBase as the system of record: collections, access rules, and an admin UI compiled into one binary.',
-      'Two auth collections, staff and requesters, with customer-scoped rules enforced in the database rather than in the UI.',
+      'Two auth collections, staff and requesters, with customer-scoped rules that the server enforces on every request.',
       'JetStream ingestion of machine-generated tickets, with org identity read from the operator-signed subject and idempotency anchors that absorb redelivery.',
       'A second, disjoint JetStream channel publishes versioned event envelopes for MSP-internal automation, independent of the email channel.',
     ],

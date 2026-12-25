@@ -36,6 +36,11 @@
         historical retention, or enterprise-scale workloads move to dedicated capacity.
       </p>
 
+      <p class="text-sm leading-relaxed mt-4 max-w-2xl mx-auto text-white/90">
+        Plans cover the platform and its components. The access control, kiosk and helpdesk
+        reference applications are open source and yours to run, but they are not part of a plan.
+      </p>
+
       <!-- Secondary actions -->
       <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10">
         <a v-for="(button, index) in actionButtons" :key="`action-btn-${index}`"
@@ -87,7 +92,7 @@ const pricingPlans = [
       'Up to 3 sites included, $49/mo per additional site',
       'No per-door or per-device licensing; generous fair-use capacity included',
       'Event retention and digital twin state; capacity expands as you grow',
-      'Remote support and policy changes included; on-site work quoted'
+      'Remote support and configuration changes included; on-site work quoted'
     ],
     ctaText: 'Get demo access',
     ctaLink: 'mailto:info@stone-age.io?subject=Demo%20access',

@@ -38,20 +38,22 @@
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            On the wire, your customers are separated by the broker and the network, not by a database filter
+            The message broker and the network keep your customers separate
           </h2>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
             Each customer organization gets its own NATS account and its own Nebula certificate
             authority. The NATS server keeps accounts apart, and a Nebula host trusts only certificates
-            from its own organization's authority. Accounts start isolated, so absent a grant you created, a compromised device in
-            one customer's building has no path into another's. Where you do want traffic to cross, it is
-            an export and a matching import you can point at: a managed organization exports its
-            application events into your own account, remapped under a prefix carrying the customer's
-            identity in a signed token rather than in a payload. The console is the exception: on a
-            shared instance every customer's inventory and issued credentials sit in one database,
-            scoped by access rules we test on every release. On a dedicated instance you also hold
-            your own signing keys, your own database, and your own encryption key, so the isolation
-            boundary is the machine rather than the correctness of our rules.
+            from its own organization's authority. Accounts start isolated, so a compromised device in one
+            customer's building has no path into another's unless you create one. Where you do want traffic
+            to cross, you add an export and a matching import. For example, a managed organization exports its
+            application events into your own account, under a prefix that carries the customer's identity
+            from a signed token.
+          </p>
+          <p class="leading-relaxed mt-4" :style="{ color: 'var(--color-content-secondary)' }">
+            The console works differently. All the customers on an instance share one database, which holds
+            their inventory and issued credentials, and access rules that we test on every release keep them
+            apart. A dedicated instance has its own signing keys, database and encryption key, so the only
+            customers in that database are yours.
           </p>
         </div>
 
@@ -135,12 +137,10 @@
             Start with the customers you already have
           </h2>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            Their installed base is the asset, not the obstacle. The automation layer speaks HTTP in
-            both directions and MQTT natively, so systems already running in a customer's buildings, and
-            the cloud platforms beside them, can put their events on the bus without new hardware. You
-            get automation across their sites now,
-            and replacing hardware becomes a decision you make later, one device at a time, instead of a
-            precondition for the first invoice.
+            The automation layer speaks HTTP in both directions and MQTT natively, so systems already
+            running in a customer's buildings, and the cloud platforms beside them, can put their events on
+            the bus without new hardware. You can automate across their sites first and replace hardware
+            later, one device at a time.
           </p>
         </div>
 
@@ -197,10 +197,9 @@
             Site config lives in version control
           </h2>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            Your margin is labor. Fifty sites configured by hand means no diff, no rollback, and no
-            record of who changed what. The <code class="font-mono text-sm">stone</code> CLI pulls every
-            tenant resource into a directory of YAML, so a site is a commit: reviewable, reproducible,
-            and rolled out the same way twice.
+            Configuring fifty sites by hand is slow, and it leaves no record of who changed what. The
+            <code class="font-mono text-sm">stone</code> CLI pulls every tenant resource into a directory
+            of YAML, so you can review a site's configuration in git and set up the next site the same way.
           </p>
         </div>
 
@@ -208,7 +207,7 @@
           class="rounded-lg p-5 overflow-x-auto mb-6"
           :style="{ backgroundColor: 'var(--color-background-alt)', border: '1px solid var(--color-border)' }"
         >
-          <pre class="font-mono text-xs sm:text-sm leading-relaxed" :style="{ color: 'var(--color-content-primary)' }"><code>stone pull --workspace . --set-workspace   # every thing, location, type → YAML
+          <pre class="font-mono text-xs sm:text-sm leading-relaxed" :style="{ color: 'var(--color-content-primary)' }"><code>stone pull --workspace . --set-workspace   # every thing, location, type as YAML
 git diff                                   # review the change like any other code
 stone apply                                # creates and updates, never deletes</code></pre>
         </div>
@@ -227,13 +226,11 @@ stone apply                                # creates and updates, never deletes<
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            Point an assistant at it, safely, with your own model
+            Use an AI assistant with the model you choose
           </h2>
           <p class="leading-relaxed mb-4" :style="{ color: 'var(--color-content-secondary)' }">
-            The CLI documents its own surface for AI assistants, so provisioning a site can be a
-            conversation instead of an afternoon. The obvious question is whether a language
-            model can be trusted near a customer's equipment. The answer is a short list of boundaries you
-            can check yourself, not a promise:
+            The CLI ships with a reference that AI assistants can read, so an assistant can draft a site's
+            configuration for you. You can check each of these limits on its access yourself.
           </p>
         </div>
 
@@ -255,9 +252,7 @@ stone apply                                # creates and updates, never deletes<
         </div>
 
         <p class="max-w-3xl leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-          And the model is yours. Assistants that route through OpenRouter or run locally mean you pick
-          the model, or keep inference inside your own network entirely. Same principle as the rest of
-          the stack: bring your own dashboard, bring your own model, own your infrastructure.
+          You can use an assistant that routes through OpenRouter, or run a model inside your own network.
         </p>
       </div>
     </section>
@@ -267,7 +262,7 @@ stone apply                                # creates and updates, never deletes<
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
-            What it costs, and what you keep
+            Pricing for a dedicated instance
           </h2>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
             A dedicated instance is <strong>$499/month and includes ten sites</strong> across all your
@@ -317,13 +312,41 @@ stone apply                                # creates and updates, never deletes<
         </div>
 
         <p class="max-w-3xl mt-6 leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-          Past the included sites your cost settles near $30 a site, so it grows in a straight line
-          with your fleet, which means you can build a predictable business on it.
-          There are no surprise per-device license fees or per-door meters underneath it to eat your
-          margins. If a customer grows into high-volume streaming or long retention, we size the
-          extra capacity and quote it before it's added, so you can price it into that customer's
-          contract.
+          Past the included sites your cost settles near $30 a site, with no per-device or per-door fees.
+          If a customer grows into high-volume streaming or long retention, we size the extra capacity and
+          quote it before it's added, so you can price it into that customer's contract.
         </p>
+      </div>
+    </section>
+
+    <!--
+      Who is behind it. The one-maintainer sentence matches SECURITY.md in the
+      platform repository; change them together. Promise no response time or
+      handover here that is not written down somewhere a customer can hold us to.
+    -->
+    <section class="section pt-0" :style="{ backgroundColor: 'var(--color-background)' }">
+      <div class="container">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
+            Built by an integrator
+          </h2>
+          <p class="leading-relaxed mb-4" :style="{ color: 'var(--color-content-secondary)' }">
+            Stone-Age comes from
+            <a
+              href="https://www.816tech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline"
+              :style="{ color: 'var(--color-primary)' }"
+            >816tech</a>, a Kansas City company that installs physical security and networks and writes
+            the software to connect them. It has one maintainer, who also does field installation work,
+            so plan for a time when that person is not available.
+          </p>
+          <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
+            A dedicated instance runs the same MIT-licensed binaries you can download, and its signing keys,
+            database and encryption key are yours, so you can move it to your own servers.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -335,12 +358,11 @@ stone apply                                # creates and updates, never deletes<
           :style="{ backgroundColor: 'var(--color-background-alt)', border: '1px solid var(--color-border)' }"
         >
           <h2 class="text-2xl sm:text-3xl font-bold mb-3" :style="{ color: 'var(--color-content-primary)' }">
-            Start with a login, not a slide deck
+            Try a live instance
           </h2>
           <p class="leading-relaxed mb-6" :style="{ color: 'var(--color-content-secondary)' }">
-            We will give you read-only access to a live instance, and walk
-            through what your first thirty days would actually look like against the customers you
-            already have.
+            We will give you read-only access to a live instance, and walk through your first thirty days
+            with the customers you already have.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -396,7 +418,7 @@ const bridgingPoints = [
   },
   {
     title: 'API calls out',
-    body: 'Rules call external APIs with retry and backoff, and a cron schedule polls anything that only offers a pull interface. Both directions, one YAML syntax, one binary.',
+    body: 'Rules call external APIs with retry and backoff, and a cron schedule polls anything that only offers a pull interface. Both use the same YAML syntax and run in one binary.',
   },
   {
     title: 'MQTT and agents',
@@ -411,11 +433,11 @@ const bridgingPoints = [
 const structuralArguments = [
   {
     title: 'Nobody can end-of-life you',
-    body: 'You own the stack: source, data, and keys. There is no dealer program to be restructured, no line to be discontinued, and no renewal where the terms move because someone upstream changed strategy. If we disappeared tomorrow, the binaries you are running keep running, and the MIT-licensed source is there for you, or anyone you hire, to maintain.',
+    body: 'The source is MIT-licensed, and the data and keys are yours. If we stopped tomorrow, the binaries on your own servers would keep running, and you or anyone you hire could maintain the code.',
   },
   {
     title: 'Your customer stays your customer',
-    body: 'Manufacturers increasingly sell direct against the channel that built them. Here the platform carries your brand, your portal, and your recurring revenue, and the customer relationship is yours by construction rather than by permission.',
+    body: 'A dedicated instance runs under your brand and your domains. Your customers sign in there, and you set the price and send the invoice.',
   },
 ];
 
@@ -443,15 +465,15 @@ const iacPoints = [
 const guardrails = [
   {
     title: 'The change arrives as a diff',
-    body: 'The assistant edits YAML in a git workspace, so what it proposes is reviewable before anything moves: git diff shows exactly which records would change. Running apply is a separate command, and how tightly you gate that is a policy you set in your own agent rather than one we set for you.',
+    body: 'The assistant edits YAML in a git workspace, so git diff shows exactly which records would change. Applying the change is a separate command, and the settings in your own agent decide whether it can run that without asking you.',
   },
   {
     title: 'apply adds and updates, and never deletes',
-    body: 'Re-running it is safe by design, so the worst case for a bad proposal is a record you correct rather than one you restore. Removing something is a different command, and that one asks before it acts; skipping the prompt takes an explicit flag.',
+    body: 'A bad proposal can leave you with a record to correct, but apply cannot delete one. Removing something is a different command, which asks first unless it is given an explicit flag.',
   },
   {
-    title: 'Read-only by default',
-    body: 'A read-only role exists for exactly this. An assistant can inspect inventory, subjects, and state without holding any write capability at all.',
+    title: 'A read-only role',
+    body: 'Give the assistant a login with the viewer role, and it can read the inventory but cannot change it.',
   },
   {
     title: 'It cannot log itself in',
@@ -459,7 +481,7 @@ const guardrails = [
   },
   {
     title: 'Enforced server-side on every request',
-    body: 'Access rules are evaluated server-side on every request. What an identity may do does not depend on how carefully anyone worded an instruction, or on which agent is holding the credential.',
+    body: 'The server checks the access rules each time, whatever the assistant was told to do and whichever agent holds the credential.',
     span: true,
   },
 ];
@@ -484,7 +506,7 @@ const money = (amount) => `$${amount.toLocaleString('en-US')}`;
 const isolationPoints = [
   {
     title: 'Per-customer NATS account',
-    body: 'Signed credentials scoped to one organization. Reach into another tenant is absent from the credential itself, so crossing accounts takes an export and a matching import you created, not a filter someone can misconfigure.',
+    body: 'Each credential is signed for one organization and gives no access to any other. Crossing accounts takes an export and a matching import that you create.',
   },
   {
     title: 'Per-customer Nebula CA',
@@ -492,7 +514,7 @@ const isolationPoints = [
   },
   {
     title: 'Your keys on a dedicated box',
-    body: 'On a dedicated instance the signing keys, database, and encryption key are yours. The blast radius of a mistake stops at your own tenant.',
+    body: 'On a dedicated instance the signing keys, database, and encryption key are yours. They are not shared with any other provider.',
   },
 ];
 </script>

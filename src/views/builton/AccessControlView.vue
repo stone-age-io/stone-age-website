@@ -22,7 +22,7 @@ const project = {
       icon: 'pi-bolt',
       color: '#f59e0b',
       title: 'Edge-autonomous decisions',
-      text: 'The grant/deny decision is a pure function over in-memory policy. Internet down? Doors keep working. Controllers converge automatically on reconnect.',
+      text: 'The grant/deny decision is a pure function over in-memory policy. Doors keep working when the internet is down, and controllers converge automatically on reconnect.',
     },
     {
       icon: 'pi-ban',

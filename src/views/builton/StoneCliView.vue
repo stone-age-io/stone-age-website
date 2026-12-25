@@ -88,7 +88,7 @@ stone kv get twin thing.TP-001.temp`,
       'The client for the control plane: everything the console manages, from a laptop or a CI runner.',
       'Talks to the platform\'s REST API for records and straight to NATS for messages and KV.',
       'Makes site configuration reviewable: a change is a commit, and a rollout is the same apply twice.',
-      'Complements the nats CLI rather than replacing it; stream and consumer management stay there.',
+      'Manages JetStream streams and KV buckets. For consumers, use the nats CLI.',
     ],
   },
 };

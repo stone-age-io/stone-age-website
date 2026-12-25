@@ -6,21 +6,22 @@
            right-hand one in detail. -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mb-10">
         <div>
-          <h2 class="section-title">What it is</h2>
+          <h2 class="section-title">One platform for every customer</h2>
           <p class="intro-text">
-            A control plane for connected operations: one place to register equipment and the people
-            who use it, one real-time bus to carry what it reports, and one encrypted network to reach
-            it. Composable pieces that each do one job well, so you adopt what you need today and grow
-            into the rest without rewrites.
+            You register equipment and the people who use it in the console. What the equipment
+            reports travels on a real-time message bus, and you reach it over an encrypted network.
+            Adding a customer sets up their part of all of this in one step. Deactivating a device's
+            record withdraws every credential it holds. If you run a single organization, it is the
+            same platform with one tenant.
           </p>
         </div>
         <!-- The stack, by project name. -->
         <div>
-          <h3 class="section-title">What it is made of</h3>
+          <h3 class="section-title">Built from open-source projects</h3>
           <p class="intro-text">
-            Three well-known open-source projects, each doing the job it is good at, plus our own
-            components alongside them. Nothing here is a proprietary protocol you would have to
-            reverse engineer later, and nothing is a fork you would be stuck maintaining.
+            Three open-source projects, used as their maintainers release them, and our own components
+            alongside. Start with the pieces you need and add the rest later. There are no proprietary
+            protocols, so other NATS, MQTT and HTTP software can connect too.
           </p>
         </div>
       </div>
