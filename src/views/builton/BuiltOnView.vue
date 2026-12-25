@@ -134,7 +134,7 @@ const applications = [
     icon: 'pi-shopping-cart',
     color: '#3b82f6',
     blurb:
-      'Self-service checkout for tool cribs and storerooms: badge in, scan items, go. Append-only ledgers, fleet aggregation, and a virtual timeclock in one ~40 MB binary.',
+      'Self-service checkout for tool cribs and storerooms: badge in, scan items, go. Append-only ledgers, an optional controller for a whole fleet, and a timeclock workers use from their phones.',
   },
   {
     name: 'Helpdesk',

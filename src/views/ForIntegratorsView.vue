@@ -67,7 +67,7 @@
           mechanism to export their app events into the operator hub account, so an
           absolute claim would contradict how Helpdesk receives tickets.
         -->
-        <div class="dg-scroll mb-10">
+        <div class="dg-scroll">
           <svg
             class="dg"
             viewBox="0 0 720 234"
@@ -111,16 +111,6 @@
 
             <text x="700" y="218" text-anchor="end" class="dg-sub">one account and one CA per customer, however many you add</text>
           </svg>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div v-for="(item, index) in isolationPoints" :key="`iso-${index}`">
-            <h3 class="font-semibold mb-2" :style="{ color: 'var(--color-content-primary)' }">
-              {{ item.title }}
-            </h3>
-            <p class="text-sm leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-              {{ item.body }}
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -234,18 +224,17 @@ stone apply                                # creates and updates, never deletes<
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div
             v-for="(guard, index) in guardrails"
             :key="`guard-${index}`"
             class="p-5 rounded-lg"
-            :class="guard.span ? 'md:col-span-2' : ''"
             :style="{ backgroundColor: 'var(--color-background)', border: '1px solid var(--color-border)' }"
           >
             <h3 class="font-semibold mb-2" :style="{ color: 'var(--color-content-primary)' }">
               {{ guard.title }}
             </h3>
-            <p class="text-sm leading-relaxed max-w-3xl" :style="{ color: 'var(--color-content-secondary)' }">
+            <p class="text-sm leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
               {{ guard.body }}
             </p>
           </div>
@@ -472,17 +461,8 @@ const guardrails = [
     body: 'A bad proposal can leave you with a record to correct, but apply cannot delete one. Removing something is a different command, which asks first unless it is given an explicit flag.',
   },
   {
-    title: 'A read-only role',
-    body: 'Give the assistant a login with the viewer role, and it can read the inventory but cannot change it.',
-  },
-  {
-    title: 'It cannot log itself in',
-    body: 'Authentication is interactive by design. Credentials come from a person; an agent cannot mint its own session.',
-  },
-  {
-    title: 'Enforced server-side on every request',
-    body: 'The server checks the access rules each time, whatever the assistant was told to do and whichever agent holds the credential.',
-    span: true,
+    title: 'A read-only role, enforced by the server',
+    body: 'Give the assistant a login with the viewer role, and it can read the inventory but cannot change it. The server checks the access rules on every request, whatever the assistant was told to do.',
   },
 ];
 
@@ -502,21 +482,6 @@ const dedicatedMonthly = (sites) =>
   DEDICATED_BASE + Math.max(0, sites - DEDICATED_INCLUDED_SITES) * DEDICATED_SITE_PRICE;
 
 const money = (amount) => `$${amount.toLocaleString('en-US')}`;
-
-const isolationPoints = [
-  {
-    title: 'Per-customer NATS account',
-    body: 'Each credential is signed for one organization and gives no access to any other. Crossing accounts takes an export and a matching import that you create.',
-  },
-  {
-    title: 'Per-customer Nebula CA',
-    body: 'Each organization gets its own certificate authority for the overlay network, so network-level separation matches the tenancy model.',
-  },
-  {
-    title: 'Your keys on a dedicated box',
-    body: 'On a dedicated instance the signing keys, database, and encryption key are yours. They are not shared with any other provider.',
-  },
-];
 </script>
 
 <style scoped>

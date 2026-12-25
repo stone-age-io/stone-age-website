@@ -65,22 +65,26 @@
           </p>
         </div>
 
-        <!-- Optional demo: a recording of the project in use -->
-        <figure v-if="project.demo" class="demo-figure mt-10">
-          <img
-            :src="project.demo.src"
-            :alt="project.demo.alt"
-            :width="project.demo.width"
-            :height="project.demo.height"
-            loading="lazy"
-            class="block w-full h-auto"
-          />
+        <!-- Optional image: a screenshot, or a recording of the project in use.
+             It links to the full-size file, because a console is hard to read
+             at column width. -->
+        <figure v-if="project.image" class="project-figure mt-10">
+          <a :href="imageSrc" target="_blank" rel="noopener" :aria-label="`Open the ${project.name} image at full size`">
+            <img
+              :src="imageSrc"
+              :alt="project.image.alt"
+              :width="project.image.width"
+              :height="project.image.height"
+              loading="lazy"
+              class="block w-full h-auto"
+            />
+          </a>
           <figcaption
-            v-if="project.demo.caption"
+            v-if="project.image.caption"
             class="text-xs px-4 py-3"
             :style="{ color: 'var(--color-content-secondary)' }"
           >
-            {{ project.demo.caption }}
+            {{ project.image.caption }}
           </figcaption>
         </figure>
       </div>
@@ -89,7 +93,7 @@
     <!-- Features -->
     <section class="section pt-0" :style="{ backgroundColor: 'var(--color-background)' }">
       <div class="container">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" :class="{ 'lg:grid-cols-3': project.features.length % 2 || project.features.length > 4 }">
           <div v-for="(feature, index) in project.features" :key="`feature-${index}`" class="tech-card">
             <div class="tech-card-body">
               <div class="flex items-center mb-3">
@@ -145,20 +149,31 @@
  * ProjectPage — shared layout for "Built on Stone-Age" project pages.
  * Data-driven: each page passes a `project` object (same spirit as the
  * EntitySpec pattern in stone-cli — one shape, many instances).
+ *
+ * `image.srcDark` is optional: set it when the project has a dark theme, and
+ * recapture both together. Without it, `image.src` is shown in both themes.
  */
-defineProps({
+import { computed } from 'vue';
+import { useTheme } from '@/composables/useTheme';
+
+const props = defineProps({
   project: {
     type: Object,
     required: true,
   },
 });
+
+const { isDarkMode } = useTheme();
+const imageSrc = computed(() => {
+  const image = props.project.image;
+  return (isDarkMode.value && image?.srcDark) || image?.src;
+});
 </script>
 
 <style scoped>
-/* The recording is a dark terminal in both themes, like the code block below. */
-.demo-figure {
+.project-figure {
   @apply rounded-lg overflow-hidden max-w-4xl;
-  background-color: #11161f;
+  background-color: var(--color-background-alt);
   border: 1px solid var(--color-border-primary);
 }
 

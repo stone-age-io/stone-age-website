@@ -33,14 +33,8 @@
       </div>
     </section>
 
-    <BuiltOnTeaser
-      background="var(--color-background)"
-      heading="Components that run on it"
-      subtitle="Open-source components for automation at each site, an agent on each box, and a CLI for your own scripts and pipelines."
-    />
-
     <!-- The silo contrast -->
-    <section class="section" :style="{ backgroundColor: 'var(--color-background-alt)' }">
+    <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
       <div class="container">
         <div class="max-w-3xl mb-10">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
@@ -57,7 +51,7 @@
         <!--
           Data-path diagram. The point is convergence and fan-out: physical devices
           and cloud SaaS platforms meet on one bus. The lower path is drawn dashed because
-          those three are tooling the customer picks and runs, which the prose below the cards
+          those are tooling the customer picks and runs, which the prose below the snippet
           says in words. Deliberately no "ours/yours" labels: the data is the customer's on all paths.
         -->
         <div class="dg-scroll mb-10">
@@ -128,30 +122,10 @@
           </svg>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div
-            v-for="(path, index) in dataPaths"
-            :key="`path-${index}`"
-            class="p-6 rounded-lg"
-            :style="{ backgroundColor: 'var(--color-background)', border: '1px solid var(--color-border)' }"
-          >
-            <h3 class="font-semibold mb-2" :style="{ color: 'var(--color-content-primary)' }">
-              {{ path.title }}
-            </h3>
-            <p class="text-sm leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-              {{ path.body }}
-            </p>
-          </div>
-        </div>
-
-        <!--
-          One block rather than one per card: at three columns a card is about 200px
-          of text width, narrower than any command worth showing. The comments map
-          1:1 to the three cards above.
-        -->
+        <!-- One block that shows each way to get at the data. -->
         <div
-          class="rounded-lg p-5 overflow-x-auto mt-8"
-          :style="{ backgroundColor: 'var(--color-background)', border: '1px solid var(--color-border)' }"
+          class="rounded-lg p-5 overflow-x-auto"
+          :style="{ backgroundColor: 'var(--color-background-alt)', border: '1px solid var(--color-border)' }"
         >
           <pre class="font-mono text-xs sm:text-sm leading-relaxed" :style="{ color: 'var(--color-content-primary)' }"><code># scrape it: rule-router's metrics listener, :2112 by default
 scrape_configs:
@@ -190,7 +164,7 @@ $ stone kv get ACC_STATUS portal.lobby-main
       webhooks, the scheduler polls APIs, and nats-auth-manager refreshes tokens
       into the tenant's own KV. Categories only until a recipe ships.
     -->
-    <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
+    <section class="section" :style="{ backgroundColor: 'var(--color-background-alt)' }">
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
@@ -210,7 +184,7 @@ $ stone kv get ACC_STATUS portal.lobby-main
             v-for="(integration, index) in cloudIntegrations"
             :key="`cloud-${index}`"
             class="p-5 rounded-lg"
-            :style="{ backgroundColor: 'var(--color-background-alt)', border: '1px solid var(--color-border)' }"
+            :style="{ backgroundColor: 'var(--color-background)', border: '1px solid var(--color-border)' }"
           >
             <h3 class="font-semibold mb-2" :style="{ color: 'var(--color-content-primary)' }">
               {{ integration.title }}
@@ -230,7 +204,7 @@ $ stone kv get ACC_STATUS portal.lobby-main
       no more, because the vendor-side API secret stays valid until someone
       rotates it at the vendor. Do not widen it to "the integration stops".
     -->
-    <section class="section" :style="{ backgroundColor: 'var(--color-background-alt)' }">
+    <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
       <div class="container">
         <div class="max-w-3xl">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
@@ -247,7 +221,7 @@ $ stone kv get ACC_STATUS portal.lobby-main
     </section>
 
     <!-- Runs where you put it -->
-    <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
+    <section class="section" :style="{ backgroundColor: 'var(--color-background-alt)' }">
       <div class="container">
         <div class="max-w-3xl mb-8">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
@@ -271,7 +245,7 @@ $ stone kv get ACC_STATUS portal.lobby-main
     </section>
 
     <!-- Keeps working -->
-    <section class="section" :style="{ backgroundColor: 'var(--color-background-alt)' }">
+    <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
       <div class="container">
         <div class="max-w-3xl">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
@@ -296,23 +270,25 @@ $ stone kv get ACC_STATUS portal.lobby-main
     </section>
 
     <!-- Your own model -->
-    <section class="section" :style="{ backgroundColor: 'var(--color-background)' }">
+    <section class="section" :style="{ backgroundColor: 'var(--color-background-alt)' }">
       <div class="container">
         <div class="max-w-3xl">
           <h2 class="text-2xl sm:text-3xl font-bold mb-4" :style="{ color: 'var(--color-content-primary)' }">
             Use the AI model you choose
           </h2>
-          <p class="leading-relaxed mb-4" :style="{ color: 'var(--color-content-secondary)' }">
-            The platform has a documented CLI over an open API, so you can give an AI assistant a read-only
-            login and ask it about your inventory. The model can be one that runs inside your own network.
-          </p>
           <p class="leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            If you run object detection on a box next to the cameras, it can publish its events to the bus
-            and the video can stay in the building.
+            Give an AI assistant a read-only login and ask it about your inventory, through the documented
+            CLI and an open API. The model can be one that runs inside your own network.
           </p>
         </div>
       </div>
     </section>
+
+    <BuiltOnTeaser
+      background="var(--color-background)"
+      heading="Components that run on it"
+      subtitle="Open-source components for automation at each site, an agent on each box, and a CLI for your own scripts and pipelines."
+    />
 
     <!-- CTA -->
     <section class="section" :style="{ backgroundColor: 'var(--color-background-alt)' }">
@@ -375,7 +351,7 @@ import BuiltOnTeaser from '../components/home/BuiltOnTeaser.vue';
  * Accuracy note: rule-router exposes a Prometheus endpoint with a documented metric
  * catalogue (see its docs/12-observability.md). The platform console does NOT expose
  * one — do not claim otherwise here. Business telemetry reaches a TSDB by subscribing
- * to NATS subjects and forwarding, which is what dataPaths describes.
+ * to NATS subjects and forwarding.
  *
  * The snippet block shows real surfaces, not pseudocode: :2112 is rule-router's default
  * metrics listener, acc.{location}.evt.{type}.{thing}.tap is what access controllers
@@ -394,20 +370,6 @@ import BuiltOnTeaser from '../components/home/BuiltOnTeaser.vue';
  * SaaS webhooks beside the platform, not on the site network, or this claim breaks.
  */
 
-const dataPaths = [
-  {
-    title: 'Scrape it',
-    body: 'The rule-router automation engine at each site exposes a Prometheus metrics endpoint with a documented catalogue covering rule and gateway throughput, queue depth, and error counts. Point Prometheus or VictoriaMetrics at it like any other target.',
-  },
-  {
-    title: 'Stream it',
-    body: 'Every event is a message on a NATS subject with JetStream retention. Subscribe and forward it wherever it belongs: a warehouse, a TSDB, a webhook, or another site.',
-  },
-  {
-    title: 'Query it',
-    body: 'Device state lives in JetStream key-value buckets you can read directly, and the whole management API is plain REST with an admin UI in front of it.',
-  },
-];
 const cloudIntegrations = [
   {
     title: 'Cellular and router clouds',

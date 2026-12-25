@@ -17,6 +17,14 @@ const project = {
     'A service desk for MSPs and platform operators. It handles reactive support tickets and the proactive side of running infrastructure: projects, installations, and on-site field work. One Go binary embeds PocketBase and a Vue SPA with two front doors, a staff app for agents and a self-service portal for requesters, so deployment is copying a file to the box.',
     'The signature feature is machine-generated tickets. Customer devices and automation publish over NATS and tickets appear with unforgeable, subject-based provenance; humans file through the portal, the staff app, or an authenticated webhook. Every on-site visit, logged hour, and project rolls up to the ticket, which stays the canonical ledger.',
   ],
+  image: {
+    src: '/images/builton/helpdesk.webp',
+    srcDark: '/images/builton/helpdesk-dark.webp',
+    alt: 'A ticket filed by a plant controller, with logged work, an internal note and replies',
+    width: 1920,
+    height: 1200,
+    caption: 'A ticket that a pump controller filed over NATS, with demo data.',
+  },
   features: [
     {
       icon: 'pi-bolt',
@@ -42,26 +50,13 @@ const project = {
       title: 'Time tracking',
       text: 'Agents log minutes by hand or run a start/stop timer that resolves into the ticket’s time ledger. Totals are exposed per customer only when the MSP opts to show them.',
     },
-    {
-      icon: 'pi-sitemap',
-      color: '#ec4899',
-      title: 'Projects and locations',
-      text: 'A planning layer above the ledger groups tickets at a customer location over a target window. Crew and total time are derived at read time, never stored, so you can drop the layer and the app still works.',
-    },
-    {
-      icon: 'pi-bell',
-      color: '#10b981',
-      title: 'Audit trail and notifications',
-      text: 'Every workflow change writes a forge-proof timeline. Templated email and an optional versioned NATS event channel fire on real transitions, with suppression rules so nobody is mailed about their own change.',
-    },
   ],
   stoneAge: {
     title: 'How it uses Stone-Age',
     points: [
-      'Embedded PocketBase as the system of record: collections, access rules, and an admin UI compiled into one binary.',
-      'Two auth collections, staff and requesters, with customer-scoped rules that the server enforces on every request.',
-      'JetStream ingestion of machine-generated tickets, with org identity read from the operator-signed subject and idempotency anchors that absorb redelivery.',
-      'A second, disjoint JetStream channel publishes versioned event envelopes for MSP-internal automation, independent of the email channel.',
+      'Tickets from devices arrive over JetStream, with the customer read from the operator-signed subject.',
+      'Each ticket change can go back out as an event, so your own automation can react to it.',
+      'Requesters see only their own company. The server enforces that on every request.',
     ],
   },
 };

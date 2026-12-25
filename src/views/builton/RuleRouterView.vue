@@ -15,8 +15,16 @@ const project = {
   github: 'https://github.com/skeeeon/rule-router',
   description: [
     'The automation layer of the Stone-Age stack: a stateless-per-message rule engine that evaluates events in microseconds. Rules are declarative YAML with a single trigger-condition-action shape, whether the trigger is a NATS subject, an inbound webhook, or a cron schedule.',
-    'Durable state is kept in NATS KV, so rules can deduplicate alarms, track presence, and rate-limit actions, and you can restart the engine or run several copies of it.',
+    'Durable state is kept in NATS KV, so rules can deduplicate alarms, track presence, and rate-limit actions, and you can restart the engine or run several copies of it. Rules load from files or a NATS KV bucket, and a change is picked up without a restart.',
   ],
+  image: {
+    src: '/images/builton/rule-router.webp',
+    srcDark: '/images/builton/rule-router-dark.webp',
+    alt: 'The Rule Builder: rule files on the left, the YAML editor in the middle and a live test on the right',
+    width: 1920,
+    height: 1200,
+    caption: 'The Rule Builder web UI. Its checks and tests run the real rule engine in the browser.',
+  },
   features: [
     {
       icon: 'pi-share-alt',
@@ -41,18 +49,6 @@ const project = {
       color: '#10b981',
       title: 'KV-backed state',
       text: 'Alarm dedup, presence tracking, and rate limiting via NATS KV: durable, shared across instances, and inspectable with standard tools.',
-    },
-    {
-      icon: 'pi-refresh',
-      color: '#ec4899',
-      title: 'GitOps hot reload',
-      text: 'Load rules from files or a NATS KV rule store with atomic hot reload: push a rule change and running engines pick it up, no restart.',
-    },
-    {
-      icon: 'pi-chart-bar',
-      color: '#6366f1',
-      title: 'Production plumbing',
-      text: 'Prometheus metrics, structured logging, graceful drain, Docker images, and versioned releases. Runs central or at the edge next to a leaf node.',
     },
   ],
   codeExample: {

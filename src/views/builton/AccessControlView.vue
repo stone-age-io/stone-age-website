@@ -17,18 +17,20 @@ const project = {
     'A NATS-native physical access control system. A central control plane is the system of record for cardholders, roles, access groups, schedules, and doors. Policy is mirrored to NATS KV, and edge controllers make every grant/deny decision locally with a pure, table-tested function. No network round-trip per badge tap.',
     'Controllers drive real hardware: OSDP badge readers over RS485, relay-driven locks and door inputs via GPIO or I2C expanders. Every event, from badge taps to door alarms, flows back through JetStream into a complete, rebuildable audit trail.',
   ],
+  image: {
+    src: '/images/builton/access-control.webp',
+    srcDark: '/images/builton/access-control-dark.webp',
+    alt: 'The Alarm Console: one forced door and two doors held open, each with an Ack button',
+    width: 1920,
+    height: 960,
+    caption: 'The Alarm Console, with demo data.',
+  },
   features: [
     {
       icon: 'pi-bolt',
       color: '#f59e0b',
       title: 'Edge-autonomous decisions',
       text: 'The grant/deny decision is a pure function over in-memory policy. Doors keep working when the internet is down, and controllers converge automatically on reconnect.',
-    },
-    {
-      icon: 'pi-ban',
-      color: '#ef4444',
-      title: 'Deny-first policy',
-      text: 'Lockdown, disabled cardholders, revoked or expired credentials are checked before any grant. Schedules, holidays, and per-area postures included.',
     },
     {
       icon: 'pi-microchip',
@@ -48,20 +50,13 @@ const project = {
       title: 'Intrusion-lite',
       text: 'Area arm states, forced-door and held-open alarms, entry-disarm on valid badge, and opt-in email notifications for alarm events.',
     },
-    {
-      icon: 'pi-map',
-      color: '#ec4899',
-      title: 'Operational console',
-      text: 'Embedded management UI: portals, credentials, schedules, floor plans, and a live monitor, all compiled into the binary. Nothing extra to deploy.',
-    },
   ],
   stoneAge: {
     title: 'How it uses Stone-Age',
     points: [
-      'Embedded PocketBase as the system of record: collections, rules, and an admin UI in one binary.',
-      'Policy mirrored one-record-per-key into NATS KV with natural keys; controllers watch and converge, fail-safe on parse errors.',
-      'JetStream as the durable event ledger, with independent consumers for audit projection, notifications, and entry-disarm.',
-      'Liveness heartbeats and subject-per-thing conventions shared with the rest of the platform.',
+      'Policy is mirrored into NATS KV. Each controller watches it, and decides from its own copy.',
+      'JetStream is the durable event ledger behind the audit trail and the notifications.',
+      'Subjects and heartbeats follow the same conventions as every other device on the platform.',
     ],
   },
 };

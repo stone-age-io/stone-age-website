@@ -41,11 +41,10 @@
         </div>
       </div>
 
-      <!-- Row 3: three supporting facts, a card each, so none of them reads
-           as an afterthought trailing the stack. -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+      <!-- Row 3: two supporting facts, a card each. -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
         <!-- Protocol compatibility. The icons fill the space under the title
-             and sit centered in it, since the cards beside this one are taller
+             and sit centered in it, since the card beside this one is taller
              with text. -->
         <div class="bottom-card flex flex-col">
           <h4 class="fact-title">
@@ -59,22 +58,6 @@
               <div class="text-xs opacity-60">{{ proto.note }}</div>
             </div>
           </div>
-        </div>
-
-        <!-- The off-ramps. Heavy analytics and long-term history are somebody
-             else's job; saying so is the point, not an omission. -->
-        <div class="bottom-card">
-          <h4 class="fact-title">
-            <i class="pi pi-sitemap fact-icon"></i>
-            Everything else plugs into the same bus
-          </h4>
-          <p class="text-sm leading-relaxed" :style="{ color: 'var(--color-content-secondary)' }">
-            A history service in each organization keeps its telemetry in VictoriaMetrics and its
-            events in VictoriaLogs, on hosts you run, for Grafana or Perses to read; eKuiper or
-            Benthos handle windowed aggregations and anomaly detection and publish results back for
-            the rules to act on. Stone-Age stays small because the heavy jobs stay with the tools
-            built for them.
-          </p>
         </div>
 
         <div class="bottom-card">
@@ -104,7 +87,7 @@
  * docs, which the nav links to.
  *
  * Row 1 is the definition and what it is made of, row 2 is the stack, and row 3
- * gives the protocols, the tools that plug in, and the single-binary note.
+ * gives the protocols and the single-binary note.
  *
  * The heading avoids "built on": Built On is the hub page for the components and
  * reference applications.
@@ -118,41 +101,39 @@ const protocols = [
 ];
 
 /**
- * The stack. Each upstream project states the capability a removed component
- * card used to carry: provisioning under PocketBase, leaf nodes and live state
- * under NATS, outbound-only connections under Nebula. The fourth card is ours,
- * so a reader can tell which part is ours.
+ * The stack, one sentence each. The fourth card is ours, so a reader can tell
+ * which part is ours.
  */
 const stack = [
   {
     name: 'PocketBase',
     icon: 'pi-database',
     color: '#3b82f6',
-    role: 'Management: identity, inventory, organizations and locations, an embedded SQLite database, a REST API, and an admin UI in one binary. Creating a thing here mints the credentials it fetches on first boot.',
+    role: 'Management: identity, inventory and organizations, with a database, a REST API and an admin UI in one binary.',
   },
   {
     name: 'NATS.io',
     icon: 'pi-share-alt',
     color: '#8b5cf6',
-    role: 'Messaging: pub/sub with native MQTT, JetStream for persistence and replay, key-value buckets holding the live device state the browser subscribes to, and leaf nodes that keep a site running through an internet outage.',
+    role: 'Messaging: live data over NATS or MQTT, stored streams and device state, and leaf nodes that keep a site running through an outage.',
   },
   {
     name: 'Nebula',
     icon: 'pi-shield',
     color: '#10b981',
-    role: 'Connectivity: a peer-to-peer mesh with NAT traversal, identity-based firewall rules, and outbound-only connections, so no port opens on an edge network and nothing depends on a customer VPN.',
+    role: 'Connectivity: an encrypted peer-to-peer network that needs no open port and no customer VPN.',
   },
   {
     name: 'Stone-Age',
     icon: 'pi-box',
     color: '#f59e0b',
-    role: 'Ours: the console you run the fleet from, plus the components in the section below. Rule-Router automates across NATS, HTTP, and cron, the agent reports and controls a single device, and the stone CLI drives it all from a terminal.',
+    role: 'Ours: the console you run the fleet from, and the components in the section below.',
   },
 ];
 </script>
 
 <style scoped>
-/* Card shell, shared by the stack cards and the three fact cards. */
+/* Card shell, shared by the stack cards and the two fact cards. */
 .bottom-card {
   @apply rounded-lg p-4;
   background-color: var(--color-surface-secondary);

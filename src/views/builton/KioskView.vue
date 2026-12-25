@@ -15,8 +15,15 @@ const project = {
   github: 'https://github.com/stone-age-io/kiosk',
   description: [
     'A self-service checkout kiosk for tool cribs and consumable storerooms. One ~40 MB Go binary embeds PocketBase, SQLite, and a touch-friendly Vue UI, so deployment is copying a file to the edge box. Workers identify by badge scan; no logins at the kiosk.',
-    'The same binary has three personalities: a standalone kiosk, a central controller that aggregates a fleet of kiosks into one ledger, and a virtual timeclock where workers clock in and out from their phones.',
+    'Two optional binaries share its code: a central controller that combines a fleet of kiosks into one ledger, and a timeclock page where workers clock in and out from their phones.',
   ],
+  image: {
+    src: '/images/builton/kiosk.webp',
+    alt: 'The checkout screen: a saw to check out, a socket set to return and batteries to consume, in one cart',
+    width: 1920,
+    height: 1200,
+    caption: 'One cart with a checkout, a return and a consumable, with demo data.',
+  },
   features: [
     {
       icon: 'pi-id-card',
@@ -25,21 +32,9 @@ const project = {
       text: 'The kiosk box is the trust boundary: scan a badge, scan items, done. Serialized tools and quantity-tracked consumables in the same flow.',
     },
     {
-      icon: 'pi-book',
-      color: '#8b5cf6',
-      title: 'Append-only ledgers',
-      text: 'Checkouts, returns, and time punches are immutable after commit. Open state is derived, auditable, and rebuildable, never edited in place.',
-    },
-    {
-      icon: 'pi-sitemap',
-      color: '#10b981',
-      title: 'Fleet mode',
-      text: 'A central controller consumes every kiosk’s events via JetStream into one ledger and pushes catalog updates down through KV buckets.',
-    },
-    {
       icon: 'pi-clock',
       color: '#f59e0b',
-      title: 'Virtual timeclock',
+      title: 'Timeclock',
       text: 'Workers punch in and out from their phones. Optional interlocks: require clock-in before checkout, block clock-out with tools still open.',
     },
     {
@@ -52,16 +47,15 @@ const project = {
       icon: 'pi-wrench',
       color: '#6366f1',
       title: 'Instance lifecycle',
-      text: 'Serialized units carry barcodes, RFID EPCs, or BLE IDs, with per-unit maintenance and retirement states. RFID enclosure reconciliation is in the works.',
+      text: 'Serialized units carry barcodes, RFID EPCs, or BLE IDs, with per-unit maintenance and retirement states. An RFID reader can scan a counter, or compare a cabinet with what should be in it.',
     },
   ],
   stoneAge: {
     title: 'How it uses Stone-Age',
     points: [
-      'Embedded PocketBase per binary: kiosk, controller, and timeclock each own their schema via Go migrations.',
-      'JetStream event streams with idempotency anchors, so controller projections survive redelivery as no-ops.',
-      'KV buckets for per-kiosk catalog sync: the controller publishes, each kiosk watches its own slice.',
-      'NATS request/reply for admin commands from the controller down to any kiosk in the fleet.',
+      'Each kiosk sends its events to the controller over JetStream, and a repeated delivery changes nothing.',
+      'Catalog changes go down to each kiosk through NATS KV.',
+      'Admins can adjust stock or close a checkout on any kiosk from the controller, over NATS request/reply.',
     ],
   },
 };

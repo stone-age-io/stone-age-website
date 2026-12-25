@@ -27,7 +27,7 @@ const project = {
   // commands; every line of output is real. The live subscription is replayed
   // faster than its five-second publish rate, home paths are shortened to ~,
   // and the pull summary is trimmed. Re-record it rather than editing frames.
-  demo: {
+  image: {
     src: '/images/builton/stone-cli.gif',
     alt: 'Terminal recording: stone switches to the Northwind organization, lists things, streams live freezer telemetry over NATS, reads a twin value from KV, and pulls the tenant to a folder of YAML.',
     width: 1000,

@@ -269,9 +269,9 @@ const tabs = [
     image: '/images/screenshots/floorplan.png',
     imageLight: '/images/screenshots/floorplan-light.png',
     alt: 'Floor plan with device overlays',
-    summary: 'Live status on your layout',
-    title: 'Spatial visualization',
-    description: 'Upload floor plans and drag things onto their physical positions. See live status overlaid on your building layout for instant situational awareness.'
+    summary: 'Every device on your layout',
+    title: 'Floor plans',
+    description: 'Upload a floor plan and drag each thing to its physical position. A dashboard can show the same plan with live state on each device.'
   },
   {
     label: 'Organizations',

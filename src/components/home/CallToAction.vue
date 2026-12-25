@@ -31,14 +31,10 @@
       </p>
 
       <p class="text-sm leading-relaxed mt-4 max-w-2xl mx-auto text-white/90">
-        Hosted and Dedicated plans include connection and message storage headroom sized for
-        typical commercial and industrial facilities. High-frequency streaming, extended
-        historical retention, or enterprise-scale workloads move to dedicated capacity.
-      </p>
-
-      <p class="text-sm leading-relaxed mt-4 max-w-2xl mx-auto text-white/90">
-        Plans cover the platform and its components. The access control, kiosk and helpdesk
-        reference applications are open source and yours to run, but they are not part of a plan.
+        Hosted and Dedicated include connections and message storage sized for typical commercial
+        and industrial facilities; heavier workloads move to dedicated capacity. Plans cover the
+        platform and its components, not the access control, kiosk and helpdesk reference
+        applications, which are open source and yours to run.
       </p>
 
       <!-- Secondary actions -->

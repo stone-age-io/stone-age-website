@@ -1,7 +1,7 @@
 <template>
   <section 
     class="py-12 sm:py-16 md:py-20 lg:py-24 relative overflow-hidden bg-cover bg-center bg-no-repeat"
-    :style="{ backgroundImage: 'url(/images/stone-field.jpg)' }"
+    :style="{ backgroundImage: 'url(/images/stone-field.webp)' }"
   >
     <!-- Dark overlay -->
     <div class="absolute inset-0 bg-black bg-opacity-70"></div>
